@@ -81,10 +81,10 @@ tbody tr:hover{background:var(--ac2)}
 .xt,.sheet table{table-layout:fixed;width:100%;border-collapse:collapse}.sheet table{min-width:1000px}
 .xt th,.xt td,.sheet th,.sheet td{white-space:normal;overflow-wrap:break-word;word-break:normal;padding:3px 4px;text-align:center;line-height:1.45;font-size:11.5px;vertical-align:middle}
 .xt th,.xt td{border:1px solid #334155;color:#111}.xt th{background:#e2e8f0}.xt td{font-size:11px}
-.pg.l .xt tbody tr{height:25px}
+.pg.l .xt tbody tr{height:27px}
 .pg.l .xt th,.pg.l .xt td{padding:2px 3px;line-height:1.3;font-size:10.5px}
 .pg.l .xt th{font-size:9.5px;line-height:1.45;padding:3px 2px}
-.pg.l .xt td{height:25px}
+.pg.l .xt td{height:27px}
 .pg table tr:nth-child(even){background:#ffffff!important}
 .pg table tbody tr:hover{background:transparent!important}
 .sheet td.L,.xt td.L{text-align:left}.sheet td input{min-width:0!important;width:100%!important;text-align:center;padding:1px}.sheet td input.oi{text-align:left}.sheet td input[type=radio]{width:auto!important;transform:scale(1.35);cursor:pointer}
@@ -265,7 +265,7 @@ function stat(){const c=calc(P(),ST());if(!c)return;$('#vo').value=R().voice||''
 function tick(){const t=$('#tm');if(!t)return;t.textContent=Math.floor(tLeft/60)+':'+String(tLeft%60).padStart(2,'0');t.className='tm'+(tLeft<=0?' z':'')}
 function timer(){if(tRun){clearInterval(tRun);tRun=null;$('#tGo').textContent='▶ បន្ត';return}if(tLeft<=0)return;const r0=R();if(r0.abs)return;if(r0.done===undefined){r0.done=true;save();updDone();eList()}$('#tGo').textContent='⏸ ផ្អាក';tRun=setInterval(()=>{tLeft--;tick();if(tLeft<=0){clearInterval(tRun);tRun=null;$('#tGo').textContent='▶ ចាប់ផ្តើម';beep()}},1000)}
 function beep(){try{const c=new AudioContext(),o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();setTimeout(()=>{o.stop();c.close()},500)}catch(e){}}
-const COLW=[3.2,11.5,3.2,4.4,4.4,4.4,4.6,9.4,4.4,4.4,4.4,4.4,4.4,4.6,5.2,4.4,19.7];
+const COLW=[3.26,13.03,4.34,4.34,4.34,4.34,4.34,8.69,4.34,4.34,4.34,4.34,4.34,4.34,4.34,4.34,18.59];
 const cg=()=>'<colgroup>'+COLW.map(w=>`<col style="width:${w}%">`).join('')+'</colgroup>';
 const thead=()=>`<thead><tr>${HD.map(h=>`<th>${h}</th>`).join('')}</tr></thead>`;
 function rowH(r,id,inp){const au=r[17]||'',nr=r[18],tn=r[19],CS={abs:'var(--wr)',nr:'var(--er)',up:'var(--ok)',down:'var(--er)',same:'var(--mu)'},CP={abs:'#b45309',nr:'#b91c1c',up:'#047857',down:'#b91c1c',same:'#475569'},col=(inp?CS:CP)[tn]||'inherit',i0=au.indexOf(' • '),h1=i0<0?au:au.slice(0,i0),h2=i0<0?'':au.slice(i0+3);return`<tr>${r.slice(0,17).map((v,j)=>j==0&&nr?`<td><span class="rc">${v}</span></td>`:j==1?`<td class="L">${esc(v)}</td>`:j==14&&!inp?`<td>${v==='x'?'<span style="font-size:6.5pt;line-height:1.2;display:inline-block">មិនបានប្រឡង</span>':`<div class="af">${esc(v)}</div>`}</td>`:j==16?`<td class="L"><div class="af" data-mh="18" style="text-align:left">${au?`<b style="color:${col}">${esc(h1)}</b>${h2?' • '+esc(h2):''}`:''}</div></td>`:inp&&j==14?`<td><input class="mi" data-s="${id}" type="text" inputmode="decimal" placeholder="${v==='x'?'មិនបាន':''}" value="${v==='x'?'':esc(v)}"${XO()?'':' disabled title="ការប្រឡងត្រូវបានបិទ"'}></td>`:(j==12||j==15)?`<td${j==15?` data-mg="${id}"`:''} style="${GC[v]?`background:${GC[v]};font-weight:700;color:#111`:''}">${v}</td>`:j==7?`<td><div class="af" data-mh="18">${esc(v)}</div></td>`:`<td>${esc(v)}</td>`).join('')}</tr>`}
@@ -441,8 +441,8 @@ async function expStudentsXl(){if(!window.ExcelJS){xl([['ព្រះរាជ�
  s3.getCell(5).font=I.dnRed!==false?{name:MUOL,size:10,color:{argb:'FFDC2626'}}:{name:fnt,size:10,bold:true};s3.getCell(5).alignment={horizontal:'center'};
  s3.getCell(8).font={name:fnt,size:10,bold:true};s3.getCell(8).alignment={horizontal:'center'};
  await saveWb(wb,'បញ្ជីសិស្ស.xlsx')}
-async function expResultsXl(){if(!window.ExcelJS){xl(resAoa(),'ពិន្ទុ','បញ្ជីពិន្ទុអាន.xlsx');return}
- const I=S.info,p=P(),fnt=pfName(),wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('ពិន្ទុ',{pageSetup:{paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,horizontalCentered:true,margins:{left:0.25,right:0.25,top:0.5,bottom:0.5,header:0.3,footer:0.3}}});
+async function expResultsXl(){if(!window.ExcelJS){try{await _loadJs(['https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js','https://unpkg.com/exceljs@4.4.0/dist/exceljs.min.js'])}catch(e){}}if(!window.ExcelJS){xl(resAoa(),'ពិន្ទុ','បញ្ជីពិន្ទុអាន.xlsx');return}
+ const I=S.info,p=P(),fnt=pfName(),wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('ពិន្ទុ',{properties:{defaultRowHeight:27,defaultColWidth:8.83203125},pageSetup:{paperSize:9,orientation:'landscape',fitToPage:true,fitToHeight:0,horizontalCentered:true,margins:{left:0.25,right:0.25,top:0.5,bottom:0.5,header:0.3,footer:0.3}}});
  ws.columns=[5,20,6.664,6.664,6.664,6.664,6.664,6.664,6.664,6.664,6.664,6.664,6.664,6.664,6.664,6.664,6.664,28.5].map(w=>({width:w}));
  xHead(ws,18,'បញ្ជីស្រង់ពិន្ទុសិស្សប្រឡងល្បឿនអំណាន ថ្នាក់ទី'+S.cls,['ក្រសួងអប់រំយុវជននិងកីឡា ស្រុក'+I.district,'កម្រង៖ '+I.group,'បឋមសិក្សា៖ '+I.school],p?p.title:'',{h:27,tacteing:true,infoBold:true});
  const hTop=[...HD.slice(0,6),'ថយ','លើកដាក់សំឡេង','', ...HD.slice(8,14),'គណិត','និទេស','ផ្សេងៗ'];
