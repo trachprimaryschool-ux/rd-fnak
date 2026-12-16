@@ -20,7 +20,7 @@ body.sb aside{transform:none}
 .si:hover{background:rgba(255,255,255,.08);color:#fff;transform:translateX(3px)}.si.on{background:linear-gradient(90deg,rgba(251,191,36,.16),rgba(99,102,241,.22));border-color:rgba(251,191,36,.4);color:#fde68a;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 .si .no{color:#38bdf8;font-weight:700;min-width:24px}.si.on .no{color:var(--gold)}
 .wrap{transition:margin-left .24s cubic-bezier(.4,0,.2,1)}@media(min-width:900px){body.sb .wrap{margin-left:288px}}
-header{position:sticky;top:0;z-index:12;background:color-mix(in srgb,var(--sf) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--bd);box-shadow:0 1px 8px rgba(15,23,42,.04);padding:10px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header{position:sticky;top:0;z-index:12;background:var(--sf);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--bd);box-shadow:0 1px 8px rgba(15,23,42,.04);padding:10px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 #ham{width:42px;height:42px;border:1.5px solid var(--bd);border-radius:12px;background:var(--sf);display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:all .15s}
 #ham:hover{border-color:var(--ac);background:var(--ac2)}
 #ham i{width:18px;height:2px;background:var(--tx);border-radius:2px}
@@ -35,10 +35,10 @@ button.b,label.b{background:var(--acg);color:#fff;border:0;border-radius:12px;pa
 button.b:hover,label.b:hover{transform:translateY(-1px);box-shadow:0 6px 20px -2px rgba(79,70,229,.52)}
 button.b:active,label.b:active{transform:scale(.98)}
 button.g,label.g{background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:7px 14px;font:inherit;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .15s ease}
-button.g:hover,label.g:hover{background:var(--ac2);border-color:color-mix(in srgb,var(--ac) 40%,var(--bd))}
+button.g:hover,label.g:hover{background:var(--ac2);border-color:rgba(99,102,241,.4)}
 button.d{color:var(--er)}button.d:hover{background:rgba(220,38,38,.08);border-color:rgba(220,38,38,.35)}
 input,select,textarea{font:inherit;font-size:13.5px;color:var(--tx);background:var(--sf);border:1.5px solid var(--bd);border-radius:10px;padding:6px 11px;transition:border-color .15s,box-shadow .15s}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 18%,transparent)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px rgba(99,102,241,.18)}
 textarea{width:100%;min-height:170px;line-height:1.8}
 .tw{overflow-x:auto;border-radius:14px;border:1px solid var(--bd);background:var(--sf)}
 table{border-collapse:collapse;width:100%;font-size:13px}
@@ -46,7 +46,7 @@ th,td{border:1px solid var(--bd);padding:6px 8px;white-space:nowrap;line-height:
 th{background:var(--th);text-align:center;font-weight:700;position:sticky;top:0;z-index:2;color:var(--tx)}
 td input{width:100%;min-width:90px;border:0;background:transparent;border-radius:0;padding:2px 4px;box-shadow:none}td input:focus{box-shadow:none;background:var(--ac2);border-radius:6px}
 td input.s{min-width:44px;text-align:center}
-tbody tr:nth-child(even){background:color-mix(in srgb,var(--sf2) 60%,transparent)}
+tbody tr:nth-child(even){background:var(--sf2)}
 tbody tr:hover{background:var(--ac2)}
 .sheet .tw{border-radius:8px;border:0}
 .sheet th,.sheet td{border-color:#334155}
@@ -68,7 +68,7 @@ tbody tr:hover{background:var(--ac2)}
 #pop{position:fixed;display:none;background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:8px;box-shadow:0 16px 36px -8px rgba(15,23,42,.32);z-index:30;gap:6px;flex-wrap:wrap;max-width:480px}
 #pop button{font-size:13.5px;padding:6px 11px}
 .tm{font-size:32px;font-weight:700;font-variant-numeric:tabular-nums;min-width:90px;color:var(--ac);background:var(--ac2);padding:2px 14px;border-radius:12px}.tm.z{color:var(--er);background:#fee2e2}
-.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.chips span{background:var(--ac2);border:1px solid color-mix(in srgb,var(--ac) 20%,transparent);border-radius:99px;padding:3px 12px;font-size:12.5px;display:inline-block}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.chips span{background:var(--ac2);border:1px solid rgba(99,102,241,.2);border-radius:99px;padding:3px 12px;font-size:12.5px;display:inline-block}
 @media print{aside,header,.row,.pt,.noprint,#pop{display:none!important}.wrap{margin:0!important}body{background:#fff}body,.sheet{font-family:var(--pf,"Khmer OS Siemreap","Siemreap",serif)!important}.moul,.dn{font-family:"Khmer OS Muol Light","Moul",serif!important}.card{box-shadow:none;border:0;padding:0}}
 .sheet{max-width:1180px;margin:0 auto;font-family:var(--pf,"Khmer OS Siemreap","Siemreap",serif)}.sh{text-align:center;line-height:1.9}.sig{display:flex;justify-content:space-around;text-align:center;margin-top:18px;gap:10px}td.c{text-align:center}.sheet td input.mi{min-width:50px;width:60px;text-align:center}.sheet td{font-size:12px}
 .xs{position:fixed;left:-20000px;top:0;pointer-events:none}
@@ -83,8 +83,10 @@ tbody tr:hover{background:var(--ac2)}
 .xt th,.xt td{border:1px solid #334155;color:#111}.xt th{background:#e2e8f0}.xt td{font-size:11px}
 .pg.l .xt tbody tr{height:25px}
 .pg.l .xt th,.pg.l .xt td{padding:2px 3px;line-height:1.3;font-size:10.5px}
-.pg.l .xt th{font-size:10px;line-height:1.2}
+.pg.l .xt th{font-size:9.5px;line-height:1.45;padding:3px 2px}
 .pg.l .xt td{height:25px}
+.pg table tr:nth-child(even){background:#ffffff!important}
+.pg table tbody tr:hover{background:transparent!important}
 .sheet td.L,.xt td.L{text-align:left}.sheet td input{min-width:0!important;width:100%!important;text-align:center;padding:1px}.sheet td input.oi{text-align:left}.sheet td input[type=radio]{width:auto!important;transform:scale(1.35);cursor:pointer}
 dialog{background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:20px;padding:22px;max-width:400px;width:92%;box-shadow:0 24px 48px -12px rgba(15,23,42,.35)}dialog::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(4px)}
 .nm{cursor:pointer;color:var(--ac)}.nm:hover{text-decoration:underline}.sheet td.sg,.xt td.sg{height:30px;text-align:center}@media print{.sheet td.sg input,.sheet td.sg .noprint{display:none!important}}
@@ -107,7 +109,7 @@ dialog{background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-ra
 <p id="lgm" style="color:var(--er);min-height:1.5em"></p><button class="g" id="lgx">បិទ</button></dialog><dialog id="md"><h3 class="moul" id="mdt" style="font-size:14px;margin:0 0 12px"></h3><div class="mgrid" id="mdb"></div><div class="row" style="margin-top:12px"><button class="g" data-mv="x">មិនបានប្រឡង</button><button class="g" data-mv="">⌫ លុបពិន្ទុ</button><button class="g" id="mdx">បិទ</button></div></dialog><dialog id="sg"><h3 class="moul" id="sgt" style="font-size:14px;margin:0 0 10px"></h3><canvas id="sgc" width="600" height="220"></canvas><div class="row" style="margin-top:10px"><label>ពណ៌ <input type="color" id="sgcol"></label><button class="g" data-sc="#111111" style="background:#111;width:26px;height:26px;padding:0;border-radius:50%"></button><button class="g" data-sc="#1d4ed8" style="background:#1d4ed8;width:26px;height:26px;padding:0;border-radius:50%"></button><button class="g" data-sc="#dc2626" style="background:#dc2626;width:26px;height:26px;padding:0;border-radius:50%"></button><label>កម្រាស់ <input type="range" id="sgw" min="1" max="10"></label><label>ទំហំបង្ហាញ <input type="range" id="sgs" min="14" max="90"></label></div><div class="row" style="margin-top:10px"><button class="b" id="sgOk">✓ រក្សាទុក</button><button class="g" id="sgClr">↺ សម្អាតគំនូរ</button><button class="g d" id="sgDel">លុបហត្ថលេខា</button><button class="g" id="sgX">បិទ</button></div><p class="mu" style="margin:0">ចុះហត្ថលេខាដោយ mouse ម្រាមដៃ ឬប៊ិច (អេក្រង់ប៉ះ)។ កុំគូសហួសគែមស៊ុម ព្រោះផ្នែកដែលហួសនឹងត្រូវកាត់។</p></dialog><div id="pop"></div><div id="toast" style="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;z-index:50;display:none;box-shadow:0 8px 24px #0004"></div><dialog id="dtp"><h3 class="moul" style="font-size:14px;margin:0 0 10px">📅 ជ្រើសរើសថ្ងៃខែឆ្នាំ</h3><div class="row"><input type="date" id="dtpi" style="width:100%"></div><div id="dtpp" style="margin:10px 0;padding:10px;border:1px dashed var(--bd);border-radius:10px;font-size:13px;line-height:1.8;text-align:right"></div><div class="row" style="justify-content:flex-end;margin:0"><button class="g" id="dtpClr">↺ ថ្ងៃទទេ (......)</button><button class="g" id="dtpX">បិទ</button><button class="b" id="dtpOk">✓ យល់ព្រម</button></div></dialog><dialog id="cfd"><p id="cfm" style="margin:0 0 14px;white-space:pre-line"></p><div class="row" style="justify-content:flex-end;margin:0"><button class="g" id="cfNo">បោះបង់</button><button class="b" id="cfOk">យល់ព្រម</button></div></dialog><div id="xs" class="xs"></div><style id="pgs"></style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -124,9 +126,14 @@ try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 mig(S);
 let tab='st',pid=null,eid=null,sid=null,sel=null,tLeft=60,tRun=null,popI=null;
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const save=()=>{S._ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(window.cloud)cloud.push()};
+const _idbOpen=()=>new Promise((res,rej)=>{if(!window.indexedDB){rej();return}const r=indexedDB.open('readingAppDB',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const _idbPut=(k,v)=>_idbOpen().then(db=>new Promise((res,rej)=>{const tx=db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=res;tx.onerror=rej})).catch(()=>{});
+const _idbGet=k=>_idbOpen().then(db=>new Promise((res,rej)=>{const tx=db.transaction('kv','readonly'),r=tx.objectStore('kv').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})).catch(()=>null);
+let _localDirty=false;
+const save=()=>{_localDirty=true;S._ts=Math.max(Date.now(),(S._ts||0)+1,(window._cloudMaxTs||0)+1);const j=JSON.stringify(S);try{localStorage.setItem(KEY,j)}catch(e){}_idbPut(KEY,j);if(window.cloud)cloud.push()};
+_idbGet(KEY).then(j=>{if(!j||_localDirty)return;try{const o=JSON.parse(j);if((o._ts||0)>(S._ts||0)){mig(o);Object.assign(S,o);try{localStorage.setItem(KEY,j)}catch(e){}applyPrintFont();if(!tRun&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))render()}}catch(e){}});
 window.getTs=()=>S._ts||0;window.getJSON=()=>JSON.stringify(S);
-window.applyRemote=o=>{mig(o);Object.assign(S,o);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}applyPrintFont();if(!tRun&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))render()};
+window.applyRemote=o=>{if(!o||((S._ts||0)>=(o._ts||0)))return;mig(o);Object.assign(S,o);const j=JSON.stringify(S);try{localStorage.setItem(KEY,j)}catch(e){}_idbPut(KEY,j);applyPrintFont();if(!tRun&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))render()};
 const uid=()=>Math.random().toString(36).slice(2,9);
 let _tt=null;function showMsg(m){const t=$('#toast');if(!t)return;t.textContent=m;t.style.display='block';clearTimeout(_tt);_tt=setTimeout(()=>t.style.display='none',3200)}
 function askConfirm(m){return new Promise(res=>{const d=$('#cfd');$('#cfm').textContent=m;const done=v=>{d.close();res(v)};$('#cfOk').onclick=()=>done(true);$('#cfNo').onclick=()=>done(false);d.oncancel=()=>done(false);d.showModal()})}
@@ -184,7 +191,7 @@ function sgOpen(t){sgT=t;sgClear();const[k,id]=t.split(':');$('#sgcol').value=S.
 function sgApply(t,u){const[k,id]=t.split(':');if(k=='s'){const A=attW();A.m[id]=Object.assign(A.m[id]||{},{sig:u||''})}else S.info['sig_'+id]=u||'';save();const el=document.querySelector('[data-sg="'+t+'"]');if(el){if(k=='i')el.outerHTML=sgArea(id);else el.innerHTML=sgInner(t,u)}if(tab=='cf')render()}
 function sgSave(){const c=$('#sgc'),W=c.width,H=c.height,d=c.getContext('2d').getImageData(0,0,W,H).data;let x0=W,y0=H,x1=-1,y1=-1;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]>10){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
  if(x1<0){showMsg('សូមចុះហត្ថលេខាជាមុនសិន');return}
- const p=4,w=x1-x0+1+2*p,h=y1-y0+1+2*p,k=document.createElement('canvas');k.width=w;k.height=h;k.getContext('2d').drawImage(c,x0-p,y0-p,w,h,0,0,w,h);sgApply(sgT,k.toDataURL('image/png'));$('#sg').close()}
+ const p=4,w=x1-x0+1+2*p,h=y1-y0+1+2*p,sc=Math.min(1,140/h,420/w),k=document.createElement('canvas');k.width=Math.max(1,Math.round(w*sc));k.height=Math.max(1,Math.round(h*sc));k.getContext('2d').drawImage(c,x0-p,y0-p,w,h,0,0,k.width,k.height);let u=k.toDataURL('image/webp',0.85);if(!u.startsWith('data:image/webp'))u=k.toDataURL('image/png');sgApply(sgT,u);$('#sg').close()}
 let dragMoved=0,eQ='',mQ='',mSel=null,eF='all',mOnly=true,sbT=null,ltSel=new Set(),lQ='',lG='all',lS='all',lShown=0;
 function mig(o){if(!o.exams&&o.passages)o.exams=o.passages.map(p=>({id:p.id,pid:p.id,name:'ប្រឡងលើកទី១',open:true}));if(!o.exams)o.exams=[];if(!o.lt)o.lt={date:'',req:DEFREQ,pg:true};const f=o.exams[0];if(f&&o.mt)Object.keys(o.mt).filter(k=>!k.includes('|')).forEach(k=>{if(o.mt[f.id+'|'+k]===undefined)o.mt[f.id+'|'+k]=o.mt[k];delete o.mt[k]});return o}
 const XO=()=>{const x=X();return !!(x&&x.open)},openX=()=>S.exams.filter(x=>x.open&&S.passages.some(p=>p.id==x.pid)),xlab=x=>((S.passages.find(p=>p.id==x.pid)||{}).title||'?')+' — '+x.name;
@@ -194,7 +201,7 @@ const PFONTS=[['Khmer OS Siemreap','"Khmer OS Siemreap","Siemreap",serif'],['Khm
 const pfName=()=>S.info.printFont||'Khmer OS Siemreap';
 const pfCss=()=>(PFONTS.find(x=>x[0]===pfName())||PFONTS[0])[1];
 function applyPrintFont(){document.documentElement.style.setProperty('--pf',pfCss())}
-const fontSel=()=>`<label class="noprint">ពុម្ពអក្សរព្រីន: <select class="pfSel">${PFONTS.map(([n])=>`<option value="${esc(n)}"${n===pfName()?' selected':''}>${esc(n)}</option>`).join('')}</select></label>`;
+const fontSel=()=>`<label class="noprint">ពុម្ពអក្សរឯកសារ: <select class="pfSel">${PFONTS.map(([n])=>`<option value="${esc(n)}"${n===pfName()?' selected':''}>${esc(n)}</option>`).join('')}</select></label>`;
 function sgVars(){const r=document.documentElement.style;r.setProperty('--sgh',(S.sgh||26)+'px');r.setProperty('--sgH',(S.sgH||48)+'px')}
 const mk=id=>eid+'|'+id,mget=id=>S.mt[mk(id)];
 function qm(i,s,q){q=(q||'').trim().toLowerCase().replace(/[០-៩]/g,d=>'០១២៣៤៥៦៧៨៩'.indexOf(d));return !q||(/^\d+$/.test(q)&&String(i+1)===q)||s.name.toLowerCase().includes(q)}
@@ -269,19 +276,26 @@ function topHTML(t){const I=S.info;return`<div class="sh"><div class="moul" styl
 function sigBlocks(st){const I=S.info;return`<div class="sig" style="font-size:13px"><div>បានឃើញ និងឯកភាព<br><span class="moul">${esc(I.dirTitle||'នាយកសាលា')}</span>${sgArea('dir',st)}${dName(I.director)}</div><div>បានពិនិត្យភាពត្រឹមត្រូវ<br><span class="moul">ប្រធាន/អនុប្រធាន គណៈកម្មការ</span>${sgArea('com',st)}</div><div><span class="moul">គ្រូបន្ទុកថ្នាក់</span>${sgArea('tch',st)}<b>${esc(I.teacher)}</b></div></div>`}
 function sigHTML(st){return`<div style="display:flex;justify-content:flex-end;margin-top:10px"><div class="sh${st?'':' dtpick'}" style="text-align:center;font-size:13px;line-height:1.8;min-width:34%${st?'':';cursor:pointer'}" title="${st?'':'ចុចដើម្បីជ្រើសរើសថ្ងៃទី'}">${sigDateLines().map(esc).join('<br>')}</div></div>`+sigBlocks(st)}
 function vRs(){if(!X()&&S.exams.length)eid=S.exams[0].id;const p=P(),rw=rowsR();
- $('#main').innerHTML=`<div class="card noprint"><div class="row"><select id="rp">${S.exams.map(x=>`<option value="${x.id}"${x.id==eid?' selected':''}>${esc(xlab(x))}${x.open?'':' (បិទ)'}</option>`).join('')}</select><button class="b" id="rPdf">⬇ ទាញយក PDF / PNG (1440p)</button><button class="g" id="rExp">⬇ Excel (ExcelJS)</button>${fontSel()}<button class="g" id="bkE">💾 Backup (JSON)</button><label class="g">↩ Restore<input type="file" accept=".json" hidden id="bkI"></label></div><span class="mu">ពិន្ទុគណិតដាក់នៅផ្ទាំង ២.៣ (ឬវាយក្នុងតារាងបាន) • «ផ្សេងៗ» វាយបញ្ចូលក្នុងតារាងបាន${S.exams.length?'':' • មិនទាន់មានការប្រឡង'}</span><div id="exp"></div></div>
+ $('#main').innerHTML=`<div class="card noprint"><div class="row"><select id="rp">${S.exams.map(x=>`<option value="${x.id}"${x.id==eid?' selected':''}>${esc(xlab(x))}${x.open?'':' (បិទ)'}</option>`).join('')}</select><button class="b" id="rPdf">⬇ ទាញយក PDF / PNG (HD ច្បាស់)</button><button class="g" id="rExp">⬇ Excel (ExcelJS)</button>${fontSel()}<button class="g" id="bkE">💾 Backup (JSON)</button><label class="g">↩ Restore<input type="file" accept=".json" hidden id="bkI"></label></div><span class="mu">ពិន្ទុគណិតដាក់នៅផ្ទាំង ២.៣ (ឬវាយក្នុងតារាងបាន) • «ផ្សេងៗ» វាយបញ្ចូលក្នុងតារាងបាន${S.exams.length?'':' • មិនទាន់មានការប្រឡង'}</span><div id="exp"></div></div>
 <div class="card sheet">${topHTML()}${resSub()}<div class="tw"><table>${cg()}${thead()}<tbody>${rw.map((r,i)=>rowH(r,S.students[i].id,true)).join('')}</tbody></table></div>${sumHTML()}${sigHTML()}</div>`;afAll()}
 /* export 1440p */
 let EX=null;
 function pagesInto(st,pgs,mk,items,tail){const nw=f=>{const o=mk(f);st.appendChild(o.pg);pgs.push(o);return o};let cur=nw(true);
  for(const h of items){cur.body.insertAdjacentHTML('beforeend',h);af(cur.body.lastElementChild);if(cur.pg.scrollHeight>cur.pg.clientHeight+1&&cur.body.children.length>1){cur.body.lastElementChild.remove();cur=nw(false);cur.body.insertAdjacentHTML('beforeend',h);af(cur.body.lastElementChild)}}
  if(tail){const tl=document.createElement('div');tl.className='tl';tl.innerHTML=tail;cur.pg.appendChild(tl);if(cur.pg.scrollHeight>cur.pg.clientHeight+1){tl.remove();const np=nw(false);for(let i=0;i<3&&cur.body.children.length>3;i++)np.body.insertBefore(cur.body.lastElementChild,np.body.firstChild);np.pg.appendChild(tl)}}}
+function _loadJs(urls){return new Promise((res,rej)=>{let i=0;const nx=()=>{if(i>=urls.length){rej(new Error('CDN'));return}const s=document.createElement('script');s.src=urls[i++];s.onload=()=>res();s.onerror=()=>{s.remove();nx()};document.head.appendChild(s)};nx()})}
+async function ensurePdfLibs(){
+ if(!window.html2canvas)await _loadJs(['https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js','https://unpkg.com/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js','https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js']);
+ if(!window.jspdf)await _loadJs(['https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js','https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js']);
+ if(!window.html2canvas||!window.jspdf)throw new Error('library');
+}
 async function capture(st,pgs){pgs.forEach((o,i)=>o.pg.insertAdjacentHTML('beforeend',`<div class="pf">${i+1}/${pgs.length}</div>`));try{await document.fonts.ready}catch(e){}af(st);
- const out=[];for(const o of pgs)out.push(await html2canvas(o.pg,{scale:1440/794,backgroundColor:'#ffffff',useCORS:true}));st.innerHTML='';return out}
+ const cl=d=>{d.querySelectorAll('aside,header,main,#toast,#pop,dialog').forEach(x=>x.remove())};
+ const out=[];for(const o of pgs){let c;try{c=await html2canvas(o.pg,{scale:2.5,backgroundColor:'#ffffff',onclone:cl})}catch(e){c=await html2canvas(o.pg,{scale:2,backgroundColor:'#ffffff',onclone:cl})}out.push(c)}st.innerHTML='';return out}
 async function buildPages(land,mk,items,tail){const st=$('#xs');st.innerHTML='';const pgs=[];pagesInto(st,pgs,mk,items,tail);return capture(st,pgs)}
-function expPanel(h,c,land){h.innerHTML=`<div class="card" style="margin-top:12px;border:2px solid var(--ac)"><div class="row"><b>📦 លទ្ធផលនៃការទាញយក</b><span class="mu">${c.length} ទំព័រ • ${c[0].width}×${c[0].height}px (1440p)</span></div><div class="row"><button class="b" id="exPdf">⬇ PDF (1440p)</button><button class="b" id="exPng">⬇ PNG (1440p)</button></div><div class="row" style="align-items:flex-start">${c.map(x=>`<img alt="" style="width:${land?300:200}px;border:1px solid var(--bd)" src="${x.toDataURL('image/jpeg',.5)}">`).join('')}</div></div>`;h.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function expPanel(h,c,land){h.innerHTML=`<div class="card" style="margin-top:12px;border:2px solid var(--ac)"><div class="row"><b>📦 លទ្ធផលនៃការទាញយក</b><span class="mu">${c.length} ទំព័រ • ${c[0].width}×${c[0].height}px (HD ច្បាស់)</span></div><div class="row"><button class="b" id="exPdf">⬇ PDF (HD ច្បាស់)</button><button class="b" id="exPng">⬇ PNG (HD ច្បាស់)</button></div><div class="row" style="align-items:flex-start">${c.map(x=>`<img alt="" style="width:${land?300:200}px;border:1px solid var(--bd)" src="${x.toDataURL('image/jpeg',.5)}">`).join('')}</div></div>`;h.scrollIntoView({behavior:'smooth',block:'nearest'})}
 async function runExport(land,mk,items,tail,name){const h=$('#exp');h.innerHTML='<p class="mu">⏳ កំពុងរៀបចំឯកសារ...</p>';
- try{if(!window.html2canvas||!window.jspdf)throw new Error('library');const c=await buildPages(land,mk,items,tail);EX={c,land,name};expPanel(h,c,land)}catch(e){h.innerHTML='<p class="mu">❌ មិនអាចរៀបចំឯកសារបានទេ (ត្រូវការអ៊ីនធឺណិតដើម្បីផ្ទុកបណ្ណាល័យ) សូមព្យាយាមម្តងទៀត។</p>'}}
+ try{await ensurePdfLibs();const c=await buildPages(land,mk,items,tail);EX={c,land,name};expPanel(h,c,land)}catch(e){console.error(e);const msg=e&&e.message==='library'||e&&e.message==='CDN'?'ត្រូវការអ៊ីនធឺណិតដើម្បីផ្ទុកបណ្ណាល័យ PDF/PNG':'កំហុសបង្កើតរូបភាព: '+esc(e&&e.message||e);h.innerHTML=`<p class="mu">❌ មិនអាចរៀបចំឯកសារបានទេ (${msg}) សូមព្យាយាមម្តងទៀត។</p>`}}
 function expPassage(n){const p=PP();if(!p||!p.text.trim()){showMsg('សូមបញ្ចូលអត្ថបទជាមុនសិន');return}
  const [a,b]=range(p),I=S.info;let cum=0;const items=[];
  paras(p).slice(a-1,b).forEach((x,k)=>{let i=0;const st=cum,h=toks(x).map(t=>{if(!t[1])return esc(t[0]);i++;const g=st+i;return esc(t[0])+(n&&g%n==0?`<span class="cn">${kd(g)}</span>`:'')}).join('');cum+=i;items.push(`<div class="xp"><span class="xn">[${kd(a+k)}]</span>${h}<div class="xc">កថាខណ្ឌទី${kd(a+k)}៖ ${kd(i)} ពាក្យ • សរុបដល់ទីនេះ ${kd(cum)} ពាក្យ</div></div>`)});
@@ -290,7 +304,7 @@ function expPassage(n){const p=PP();if(!p||!p.text.trim()){showMsg('សូមប
 function expResults(){const p=P(),rw=rowsR();
  runExport(true,f=>{const pg=document.createElement('div');pg.className='pg l';pg.innerHTML=(f?topHTML()+resSub():'')+`<table class="xt">${cg()}${thead()}<tbody></tbody></table>`;return{pg,body:pg.querySelector('tbody')}},rw.map(r=>rowH(r,'',false)),sumHTML()+sigHTML(1),'បញ្ជីពិន្ទុអាន')}
 function savePdf(){if(EX.doc){dl(EX.name+'.pdf',EX.doc.output('blob'));return}const {jsPDF}=window.jspdf,L=EX.land,d=new jsPDF({orientation:L?'l':'p',unit:'pt',format:'a4'}),W=L?842:595,H=L?595:842;
- EX.c.forEach((c,i)=>{if(i)d.addPage();d.addImage(c.toDataURL('image/jpeg',.95),'JPEG',0,0,W,H)});dl(EX.name+'.pdf',d.output('blob'))}
+ EX.c.forEach((c,i)=>{if(i)d.addPage();d.addImage(c.toDataURL('image/png'),'PNG',0,0,W,H,undefined,'FAST')});dl(EX.name+'.pdf',d.output('blob'))}
 async function savePng(){if(EX.pngs){if(!window.JSZip){showMsg('ត្រូវការអ៊ីនធឺណិតសម្រាប់ ZIP');return}const z=new JSZip();EX.pngs.forEach(q=>z.file(q.name,q.blob));dl(EX.name+'.zip',await z.generateAsync({type:'blob'}));return}const c=EX.c,w=c[0].width,k=document.createElement('canvas');k.width=w;k.height=c.reduce((a,x)=>a+x.height,0);if(k.height>30000){showMsg('PNG ច្រើនទំព័រពេក សូមប្រើ PDF ឬជ្រើសសិស្សតិចជាងនេះ');return}const g=k.getContext('2d');let y=0;c.forEach(x=>{g.drawImage(x,0,y);y+=x.height});
  k.toBlob(b=>dl(EX.name+'.png',b),'image/png')}
 /* attendance */
@@ -318,7 +332,7 @@ function attRow(s,i,inp){const v=att().m[s.id]||{},ab=v.s=='a'||v.s=='l';
 const acg=()=>'<colgroup>'+ACW.map(w=>`<col style="width:${w}%">`).join('')+'</colgroup>',athead=()=>`<thead><tr>${ACOL.map(h=>`<th>${h}</th>`).join('')}</tr></thead>`;
 function vAt(){const ds=Object.keys(S.att).sort().reverse();
  $('#main').innerHTML=`<div class="card noprint"><div class="row"><label>ថ្ងៃប្រឡង: <input type="date" id="ad" value="${adate}"></label><label>វិញ្ញាសា/កំណត់សម្គាល់: <input id="an" size="22" value="${esc(att().name)}"></label>${ds.length?`<label>ថ្ងៃដែលបានកត់: <select id="adl"><option value="">— ជ្រើសរើស —</option>${ds.map(d=>`<option value="${d}">${dKh(d)}</option>`).join('')}</select></label>`:''}</div>
-<div class="row"><button class="g" id="aClr">↺ សម្អាតថ្ងៃនេះ</button><button class="b" id="aPdf">⬇ PDF / PNG (1440p)</button><button class="g" id="aXl">⬇ Excel (ExcelJS)</button>${fontSel()}</div><div id="exp"></div></div>
+<div class="row"><button class="g" id="aClr">↺ សម្អាតថ្ងៃនេះ</button><button class="b" id="aPdf">⬇ PDF / PNG (HD ច្បាស់)</button><button class="g" id="aXl">⬇ Excel (ExcelJS)</button>${fontSel()}</div><div id="exp"></div></div>
 <div class="card sheet">${attHead()}<div class="tw"><table style="min-width:640px">${acg()}${athead()}<tbody>${S.students.map((s,i)=>attRow(s,i,true)).join('')}</tbody></table></div>${sigHTML()}</div>`}
 function expAtt(){runExport(false,f=>{const pg=document.createElement('div');pg.className='pg';pg.innerHTML=(f?attHead():'')+`<table class="xt">${acg()}${athead()}<tbody></tbody></table>`;return{pg,body:pg.querySelector('tbody')}},S.students.map((s,i)=>attRow(s,i,false)),sigHTML(1),'បញ្ជីអវត្តមាន-'+adate)}
 async function attXl(){const I=S.info,m=att().m;if(!window.ExcelJS){const e=n=>Array(n).fill('');xl([['ព្រះរាជាណាចក្រកម្ពុជា'],['ជាតិ សាសនា ព្រះមហាក្សត្រ'],['ក្រសួងអប់រំយុវជននិងកីឡា ស្រុក'+I.district],['បឋមសិក្សា៖ '+I.school],['បញ្ជីអវត្តមានសិស្សពេលប្រឡង ថ្នាក់ទី'+S.cls],[dKh(adate)+(att().name?' • '+att().name:'')],[cntTxt()],ACOL,...S.students.map((s,i)=>{const v=m[s.id]||{};return[i+1,s.name,s.sex=='ស្រី'?'ស':'ប',(v.s=='a'||v.s=='l')?'អវត្តមាន':(v.sig?'✓ បានចុះហត្ថលេខា':''),v.n||'']}),[],[...e(4),I.place+' ថ្ងៃ ........... ទី ...... ខែ ............. ឆ្នាំ ............'],['បានឃើញ និងឯកភាព',...e(3),'គ្រូបន្ទុកថ្នាក់'],['នាយកសាលា'],[I.director,...e(3),I.teacher]],'អវត្តមាន','បញ្ជីអវត្តមាន-'+adate+'.xlsx');return}
@@ -371,18 +385,18 @@ function rHead(s,p){const c=calc(p,s)||{c:{'ខុស':0,'រំលង':0,'ថ�
 function resItems(s,p){const r=S.res[s.id+'|'+p.id]||{m:{},end:null},nr=r.nr,items=markedParas(p,nr?{m:{},end:null}:r);return nr?['<p style="color:#b91c1c;font-weight:700;font-size:16px;margin:0 0 6px">🚫 សិស្សមិនបានអានអត្ថបទនេះ</p>',...items]:items}
 async function runLetters(kind){const list=S.students.filter(s=>ltSel.has(s.id)),h=$('#exp'),p=P(),nm=kind=='result'?'សន្លឹកលទ្ធផលអាន':'លិខិតជូនមាតាបិតា';
  if(!list.length){showMsg('សូមជ្រើសសិស្សជាមុនសិន');return}
- try{if(!window.html2canvas||!window.jspdf)throw new Error('library');
+ try{await ensurePdfLibs();
   const st=$('#xs'),{jsPDF}=window.jspdf;let doc=null,pages=0;const pngs=[],thumbs=[];
   const mkP=hd=>{const pg=document.createElement('div');pg.className='pg';pg.innerHTML=hd+'<div class="pb"></div>';return{pg,body:pg.lastChild}};
   for(let n=0;n<list.length;n++){const s=list[n];h.innerHTML=`<p class="mu">⏳ កំពុងរៀបចំ ${kd(n+1)} / ${kd(list.length)} ...</p>`;await new Promise(r=>setTimeout(r,0));
    st.innerHTML='';const pgs=[];if(kind=='result')pagesInto(st,pgs,f=>mkP(f?rHead(s,p):''),resItems(s,p),'');else pagesInto(st,pgs,f=>mkP(f?lHead():''),letItems(s,p),'');
    const cs=await capture(st,pgs);
-   cs.forEach(c=>{if(!doc)doc=new jsPDF({orientation:'p',unit:'pt',format:'a4'});else doc.addPage();doc.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,595,842);pages++});
+   cs.forEach(c=>{if(!doc)doc=new jsPDF({orientation:'p',unit:'pt',format:'a4'});else doc.addPage();doc.addImage(c.toDataURL('image/png'),'PNG',0,0,595,842,undefined,'FAST');pages++});
    const k=document.createElement('canvas');k.width=cs[0].width;k.height=cs.reduce((a,x)=>a+x.height,0);const g=k.getContext('2d');let y=0;cs.forEach(x=>{g.drawImage(x,0,y);y+=x.height});
    pngs.push({name:String(S.students.indexOf(s)+1).padStart(2,'0')+'-'+s.name.replace(/[\\/:*?"<>|]/g,'_')+'.png',blob:await new Promise(r=>k.toBlob(r,'image/png'))});
    if(thumbs.length<4)thumbs.push(cs[0].toDataURL('image/jpeg',.4))}
   EX={doc,pngs,name:nm};
-  h.innerHTML=`<div class="card" style="margin-top:12px;border:2px solid var(--ac)"><div class="row"><b>📦 ${nm}</b><span class="mu">${kd(list.length)} នាក់ • ${kd(pages)} ទំព័រ • 1440p</span></div><div class="row"><button class="b" id="exPdf">⬇ PDF តែមួយឯកសារ (1440p)</button><button class="b" id="exPng">⬇ PNG (ZIP ១រូប/សិស្ស) (1440p)</button></div><div class="row" style="align-items:flex-start">${thumbs.map(u=>`<img alt="" style="width:200px;border:1px solid var(--bd)" src="${u}">`).join('')}${list.length>thumbs.length?'<span class="mu">… និងសិស្សផ្សេងទៀត</span>':''}</div></div>`;h.scrollIntoView({behavior:'smooth',block:'nearest'})}
+  h.innerHTML=`<div class="card" style="margin-top:12px;border:2px solid var(--ac)"><div class="row"><b>📦 ${nm}</b><span class="mu">${kd(list.length)} នាក់ • ${kd(pages)} ទំព័រ • HD ច្បាស់</span></div><div class="row"><button class="b" id="exPdf">⬇ PDF តែមួយឯកសារ (HD ច្បាស់)</button><button class="b" id="exPng">⬇ PNG (ZIP ១រូប/សិស្ស) (HD ច្បាស់)</button></div><div class="row" style="align-items:flex-start">${thumbs.map(u=>`<img alt="" style="width:200px;border:1px solid var(--bd)" src="${u}">`).join('')}${list.length>thumbs.length?'<span class="mu">… និងសិស្សផ្សេងទៀត</span>':''}</div></div>`;h.scrollIntoView({behavior:'smooth',block:'nearest'})}
  catch(e){h.innerHTML='<p class="mu">❌ មិនអាចរៀបចំឯកសារបានទេ (ត្រូវការអ៊ីនធឺណិត) សូមព្យាយាមម្តងទៀត។</p>';console.error(e)}}
 function vCf(){const I=S.info,L=level();
  $('#main').innerHTML=`<div class="card"><h3 class="moul" style="font-size:14px;margin:0 0 10px">ព័ត៌មានសាលា (បង្ហាញលើបញ្ជីពិន្ទុ)</h3><div class="fgrid">${[['district','ស្រុក/ខណ្ឌ'],['group','កម្រង'],['school','ឈ្មោះសាលា'],['teacher','គ្រូបន្ទុកថ្នាក់'],['director','ឈ្មោះនាយក/នាយិកា'],['place','ទីកន្លែងចុះកាលបរិច្ឆេទ']].map(([k,l])=>`<label>${l}<input data-info="${k}" value="${esc(I[k])}"></label>`).join('')}<label>ថ្នាក់<input id="cl" value="${esc(S.cls)}"></label><label>កម្រិតថ្នាក់ប្រឡង<select id="lv">${[1,2,3,4,5,6].map(n=>`<option${n==L?' selected':''}>${n}</option>`).join('')}</select></label></div><div class="row" style="margin:0">${fontSel()}<span class="mu">(Khmer OS Muol Light ប្រើសម្រាប់តែចំណងជើងផ្លូវការ និងឈ្មោះនាយក)</span></div></div>
@@ -402,12 +416,13 @@ const XHDR={type:'pattern',pattern:'solid',fgColor:{argb:'FFE2E8F0'}};
 const XLB={type:'pattern',pattern:'solid',fgColor:{argb:'FFEEF2FF'}};
 const XGC={A:'FFBBF7D0',B:'FFBFDBFE',C:'FFFEF08A',D:'FFFED7AA',E:'FFFECACA',F:'FFFCA5A5'};
 async function saveWb(wb,name){const b=await wb.xlsx.writeBuffer();dl(name,new Blob([b],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}
-function xHead(ws,cols,title,infoLines,sub){const fnt=pfName();
- const r1=ws.addRow(['ព្រះរាជាណាចក្រកម្ពុជា']);ws.mergeCells(r1.number,1,r1.number,cols);r1.getCell(1).font={name:MUOL,size:12};r1.getCell(1).alignment={horizontal:'center',vertical:'middle'};r1.height=25;
- const r2=ws.addRow(['ជាតិ   សាសនា   ព្រះមហាក្សត្រ']);ws.mergeCells(r2.number,1,r2.number,cols);r2.getCell(1).font={name:MUOL,size:11};r2.getCell(1).alignment={horizontal:'center',vertical:'middle'};r2.height=25;
- (infoLines||[]).forEach(t=>{const r=ws.addRow([t]);ws.mergeCells(r.number,1,r.number,Math.min(cols,7));r.getCell(1).font={name:fnt,size:10.5};r.getCell(1).alignment={horizontal:'left',vertical:'middle'};r.height=25});
- const rt=ws.addRow([title]);ws.mergeCells(rt.number,1,rt.number,cols);rt.getCell(1).font={name:MUOL,size:11.5};rt.getCell(1).alignment={horizontal:'center',vertical:'middle'};rt.height=25;
- if(sub){const rs=ws.addRow([sub]);ws.mergeCells(rs.number,1,rs.number,cols);rs.getCell(1).font={name:fnt,size:10.5};rs.getCell(1).alignment={horizontal:'center',vertical:'middle'};rs.height=26}}
+function xHead(ws,cols,title,infoLines,sub,opts){const fnt=pfName(),o=opts||{},rh=o.h||25;
+ const r1=ws.addRow(['ព្រះរាជាណាចក្រកម្ពុជា']);ws.mergeCells(r1.number,1,r1.number,cols);r1.getCell(1).font={name:MUOL,size:12};r1.getCell(1).alignment={horizontal:'center',vertical:'middle'};r1.height=rh;
+ const r2=ws.addRow(['ជាតិ   សាសនា   ព្រះមហាក្សត្រ']);ws.mergeCells(r2.number,1,r2.number,cols);r2.getCell(1).font={name:MUOL,size:11};r2.getCell(1).alignment={horizontal:'center',vertical:'middle'};r2.height=rh;
+ if(o.tacteing){const r3=ws.addRow(['rrr;sss']);ws.mergeCells(r3.number,1,r3.number,cols);r3.getCell(1).font={name:'TacteingA',size:11};r3.getCell(1).alignment={horizontal:'center',vertical:'middle'};r3.height=15}
+ (infoLines||[]).forEach(t=>{const r=ws.addRow([t]);ws.mergeCells(r.number,1,r.number,Math.min(cols,7));r.getCell(1).font={name:fnt,size:10.5,bold:!!o.infoBold};r.getCell(1).alignment={horizontal:'left',vertical:'middle'};r.height=rh});
+ const rt=ws.addRow([title]);ws.mergeCells(rt.number,1,rt.number,cols);rt.getCell(1).font={name:MUOL,size:11.5};rt.getCell(1).alignment={horizontal:'center',vertical:'middle'};rt.height=rh;
+ if(sub){const rs=ws.addRow([sub]);ws.mergeCells(rs.number,1,rs.number,cols);rs.getCell(1).font={name:fnt,size:10.5};rs.getCell(1).alignment={horizontal:'center',vertical:'middle'};rs.height=rh}}
 async function expStudentsXl(){if(!window.ExcelJS){xl([['ព្រះរាជាណាចក្រកម្ពុជា'],['ជាតិ សាសនា ព្រះមហាក្សត្រ'],[],['បញ្ជីសិស្ស'],['ថ្នាក់: '+S.cls],['សិស្សសរុប: '+S.students.length+' នាក់','','','','','','','','','','','','ស្រី: '+S.students.filter(s=>s.sex=='ស្រី').length+' នាក់'],['ល.រ',...FH],...S.students.map((s,i)=>[i+1,...F.map(f=>s[f])])],'បញ្ជីសិស្ស','បញ្ជីសិស្ស.xlsx');return}
  const I=S.info,wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('បញ្ជីសិស្ស',{pageSetup:{paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,horizontalCentered:true,margins:{left:0.25,right:0.25,top:0.5,bottom:0.5,header:0.3,footer:0.3}}}),fnt=pfName(),cols=14;
  ws.columns=[6,22,7,14,7,24,18,14,18,14,24,11,13,15].map(w=>({width:w}));
@@ -428,15 +443,22 @@ async function expStudentsXl(){if(!window.ExcelJS){xl([['ព្រះរាជ�
  await saveWb(wb,'បញ្ជីសិស្ស.xlsx')}
 async function expResultsXl(){if(!window.ExcelJS){xl(resAoa(),'ពិន្ទុ','បញ្ជីពិន្ទុអាន.xlsx');return}
  const I=S.info,p=P(),fnt=pfName(),wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('ពិន្ទុ',{pageSetup:{paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,horizontalCentered:true,margins:{left:0.25,right:0.25,top:0.5,bottom:0.5,header:0.3,footer:0.3}}});
- ws.columns=[5,20,5,6.5,6.5,6.5,6.7,7.5,7.5,7,7,7,7,6.5,7.5,8.7,6.5,28.5].map(w=>({width:w}));
- xHead(ws,18,'បញ្ជីស្រង់ពិន្ទុសិស្សប្រឡងល្បឿនអំណាន ថ្នាក់ទី'+S.cls,['ក្រសួងអប់រំយុវជននិងកីឡា ស្រុក'+I.district,'កម្រង៖ '+I.group,'បឋមសិក្សា៖ '+I.school],p?p.title:'');
- const hd18=[...HD.slice(0,8),'',...HD.slice(8)];
- const rh=ws.addRow(hd18);rh.height=25;ws.mergeCells(rh.number,8,rh.number,9);ws.pageSetup.printTitlesRow=rh.number+':'+rh.number;
- for(let j=1;j<=18;j++){const c=rh.getCell(j);c.font={name:fnt,size:8.5,bold:true};c.fill=XHDR;c.border=XBDR;c.alignment={horizontal:'center',vertical:'middle',wrapText:true}}
+ ws.columns=[5,20,6.664,6.664,6.664,6.664,6.664,6.664,6.664,6.664,6.664,6.664,6.664,6.664,6.664,6.664,6.664,28.5].map(w=>({width:w}));
+ xHead(ws,18,'បញ្ជីស្រង់ពិន្ទុសិស្សប្រឡងល្បឿនអំណាន ថ្នាក់ទី'+S.cls,['ក្រសួងអប់រំយុវជននិងកីឡា ស្រុក'+I.district,'កម្រង៖ '+I.group,'បឋមសិក្សា៖ '+I.school],p?p.title:'',{h:27,tacteing:true,infoBold:true});
+ const hTop=[...HD.slice(0,6),'ថយ','លើកដាក់សំឡេង','', ...HD.slice(8,14),'គណិត','និទេស','ផ្សេងៗ'];
+ const hBot=['','','','','','','ក្រោយ','','','','','','','','','វិទ្យា','',''];
+ const rh1=ws.addRow(hTop),rh2=ws.addRow(hBot);rh1.height=18;rh2.height=18;
+ [1,2,3,4,5,6,10,11,12,13,14,15,17,18].forEach(c=>ws.mergeCells(rh1.number,c,rh2.number,c));
+ ws.mergeCells(rh1.number,8,rh2.number,9);
+ ws.pageSetup.printTitlesRow=rh1.number+':'+rh2.number;
+ const th=XBDR.top,B_TOP={top:th,left:th,right:th},B_BOT={bottom:th,left:th,right:th};
+ for(let j=1;j<=18;j++){const c1=rh1.getCell(j),c2=rh2.getCell(j),sp=(j===7||j===16);
+  c1.font={name:fnt,size:8.5,bold:true};c1.fill=XHDR;c1.border=sp?B_TOP:XBDR;c1.alignment={horizontal:'center',vertical:sp?'top':'middle',wrapText:true};
+  c2.font={name:fnt,size:8.5,bold:true};c2.fill=XHDR;c2.border=sp?B_BOT:XBDR;c2.alignment={horizontal:'center',vertical:'middle',wrapText:true}}
  const TC={abs:'FFB45309',nr:'FFB91C1C',up:'FF047857',down:'FFB91C1C',same:'FF475569'};
  rowsR().forEach(rw=>{const nr=rw[18],tn=rw[19],v=rw.slice(0,17);if(v[14]==='x')v[14]='មិនបានប្រឡង';v[16]=rw[17]||'';
   const vals=[...v.slice(0,8),'',...v.slice(8)];
-  const r=ws.addRow(vals);r.height=25;ws.mergeCells(r.number,8,r.number,9);
+  const r=ws.addRow(vals);r.height=27;ws.mergeCells(r.number,8,r.number,9);
   for(let j=1;j<=18;j++){const c=r.getCell(j),f={name:fnt,size:9.5};let wr=true;
    if(j===1&&nr){f.color={argb:'FFDC2626'};f.bold=true}
    if(j===8||j===9){f.size=8;wr=false}
@@ -444,27 +466,29 @@ async function expResultsXl(){if(!window.ExcelJS){xl(resAoa(),'ពិន្ទ�
    if((j===14||j===17)&&XGC[c.value]){c.fill={type:'pattern',pattern:'solid',fgColor:{argb:XGC[c.value]}};f.bold=true}
    if(j===18){f.size=6;wr=false;if(TC[tn])f.color={argb:TC[tn]}}
    c.font=f;c.border=XBDR;c.alignment={horizontal:(j===2||j===18)?'left':'center',vertical:'middle',wrapText:wr}}});
- if(p){const d=gradeStats(),G=d.G,tot=T=>G.reduce((a,k)=>a+T[k],0);ws.addRow([]);
-  const st=ws.addRow(['','','','តារាងសង្ខេបនិទេស']);ws.mergeCells(st.number,4,st.number,15);st.getCell(4).font={name:MUOL,size:10.5,bold:false};st.getCell(4).alignment={horizontal:'center',vertical:'middle'};st.height=25;
-  const sh=ws.addRow(['','','','មុខវិជ្ជា','','',...G,'សរុប','គ្មានពិន្ទុ','']);sh.height=25;ws.mergeCells(sh.number,4,sh.number,6);ws.mergeCells(sh.number,14,sh.number,15);
+ if(p){const d=gradeStats(),G=d.G,tot=T=>G.reduce((a,k)=>a+T[k],0);
+  const sp1=ws.addRow([]);sp1.height=12;
+  const st=ws.addRow(['','','','តារាងសង្ខេបនិទេស']);ws.mergeCells(st.number,4,st.number,15);st.getCell(4).font={name:MUOL,size:10.5,bold:false};st.getCell(4).alignment={horizontal:'center',vertical:'middle'};st.height=27;
+  const sh=ws.addRow(['','','','មុខវិជ្ជា','','',...G,'សរុប','គ្មានពិន្ទុ','']);sh.height=27;ws.mergeCells(sh.number,4,sh.number,6);ws.mergeCells(sh.number,14,sh.number,15);
   for(let j=4;j<=15;j++){const c=sh.getCell(j),v=c.value;c.font={name:fnt,size:9.5,bold:true};c.fill=XGC[v]?{type:'pattern',pattern:'solid',fgColor:{argb:XGC[v]}}:XHDR;c.border=XBDR;c.alignment={horizontal:'center',vertical:'middle',wrapText:true}}
   const addSR=(lab,T1,T2)=>{const r1=ws.addRow(['','','',lab,'','សរុប',...G.map(k=>T1[k]),tot(T1),T1.x,'']),r2=ws.addRow(['','','','','','ស្រី',...G.map(k=>T2[k]),tot(T2),T2.x,'']);
    ws.mergeCells(r1.number,4,r2.number,5);ws.mergeCells(r1.number,14,r1.number,15);ws.mergeCells(r2.number,14,r2.number,15);
-   [r1,r2].forEach(rx=>{rx.height=25;for(let j=4;j<=15;j++){const c=rx.getCell(j);c.font={name:fnt,size:9.5,bold:j<=5||j===13};if(j<=5)c.fill=XLB;c.border=XBDR;c.alignment={horizontal:'center',vertical:'middle',wrapText:true}}})};
+   [r1,r2].forEach(rx=>{rx.height=27;for(let j=4;j<=15;j++){const c=rx.getCell(j);c.font={name:fnt,size:9.5,bold:j===4||j===13};if(j<=5)c.fill=XLB;c.border=XBDR;c.alignment={horizontal:'center',vertical:'middle',wrapText:true}}})};
   addSR('ខ្មែរ (អានល្បឿន)',d.K.a,d.K.f);addSR('គណិតវិទ្យា',d.M.a,d.M.f);
-  const sl=ws.addRow([`សិស្សសរុប ${kd(d.N)} • បានប្រឡង ${kd(d.ex)} • អវត្តមាន ${kd(d.ab)} • មិនចេះអាន ${kd(d.nr)} • មធ្យមភាគអាន ${kd(d.avg)} ពាក្យ/នាទី`]);ws.mergeCells(sl.number,1,sl.number,18);sl.getCell(1).font={name:fnt,size:9.5};sl.getCell(1).alignment={horizontal:'center',vertical:'middle'};sl.height=25}
- const sp=ws.addRow([]);sp.height=11;
- sigDateLines().forEach(ln=>{const dt=ws.addRow([...Array(12).fill(''),ln]);ws.mergeCells(dt.number,13,dt.number,18);dt.getCell(13).font={name:fnt,size:10};dt.getCell(13).alignment={horizontal:'center',vertical:'middle'};dt.height=25});
+  const sl=ws.addRow([`សិស្សសរុប ${kd(d.N)} • បានប្រឡង ${kd(d.ex)} • អវត្តមាន ${kd(d.ab)} • មិនចេះអាន ${kd(d.nr)} • មធ្យមភាគអាន ${kd(d.avg)} ពាក្យ/នាទី`]);ws.mergeCells(sl.number,1,sl.number,18);sl.getCell(1).font={name:fnt,size:9.5};sl.getCell(1).alignment={horizontal:'center',vertical:'middle'};sl.height=27}
+ const sp=ws.addRow([]);sp.height=9;
+ sigDateLines().forEach(ln=>{const dt=ws.addRow([...Array(12).fill(''),ln]);ws.mergeCells(dt.number,13,dt.number,18);dt.getCell(13).font={name:fnt,size:10};dt.getCell(13).alignment={horizontal:'center',vertical:'middle'};dt.height=27});
  const s1=ws.addRow(['បានឃើញ និងឯកភាព',...Array(4).fill(''),'បានពិនិត្យភាពត្រឹមត្រូវ',...Array(6).fill(''),'គ្រូបន្ទុកថ្នាក់']);
  ws.mergeCells(s1.number,1,s1.number,5);ws.mergeCells(s1.number,6,s1.number,12);ws.mergeCells(s1.number,13,s1.number,18);
- s1.height=25;[1,6,13].forEach(j=>{s1.getCell(j).font=j===13?{name:MUOL,size:10,bold:false}:{name:fnt,size:10};s1.getCell(j).alignment={horizontal:'center',vertical:'middle'}});
+ s1.height=27;[1,6,13].forEach(j=>{s1.getCell(j).font=j===13?{name:MUOL,size:10,bold:false}:{name:fnt,size:10};s1.getCell(j).alignment={horizontal:'center',vertical:'middle'}});
  const s2=ws.addRow([I.dirTitle||'នាយកសាលា',...Array(4).fill(''),'ប្រធាន/អនុប្រធាន គណៈកម្មការ']);
  ws.mergeCells(s2.number,1,s2.number,5);ws.mergeCells(s2.number,6,s2.number,12);
- s2.height=25;[1,6].forEach(j=>{s2.getCell(j).font={name:MUOL,size:10,bold:false};s2.getCell(j).alignment={horizontal:'center',vertical:'middle'}});
- ws.addRow([]);ws.addRow([]);
+ s2.height=27;[1,6].forEach(j=>{s2.getCell(j).font={name:MUOL,size:10,bold:false};s2.getCell(j).alignment={horizontal:'center',vertical:'middle'}});
+ const b1=ws.addRow([]);b1.height=27;const b2=ws.addRow([]);b2.height=27;
  const s3=ws.addRow([I.director||'',...Array(11).fill(''),I.teacher||'']);ws.mergeCells(s3.number,1,s3.number,5);ws.mergeCells(s3.number,13,s3.number,18);
+ s3.height=27;
  s3.getCell(1).font=I.dnRed!==false?{name:MUOL,size:10,color:{argb:'FFDC2626'}}:{name:fnt,size:10,bold:true};s3.getCell(1).alignment={horizontal:'center',vertical:'middle'};
- s3.height=26;s3.getCell(13).font={name:fnt,size:10,bold:true};s3.getCell(13).alignment={horizontal:'center',vertical:'middle'};
+ s3.getCell(13).font={name:fnt,size:10,bold:true};s3.getCell(13).alignment={horizontal:'center',vertical:'middle'};
  await saveWb(wb,'បញ្ជីពិន្ទុអាន.xlsx')}
 function normStr(v){return String(v??'').replace(/[\u200B-\u200D\uFEFF]/g,'').trim()}
 function mapHeaderCols(hdr){const m={},HM={'នាមត្រកូល និងនាម':'name','ឈ្មោះ':'name','ភេទ':'sex','ថ្ងៃខែឆ្នាំកំណើត':'dob','អាយុ':'age','ទីកន្លែងកំណើត':'pob','ឈ្មោះឪពុក':'father','ឈ្មោះម្តាយ':'mother','លំនៅដ្ឋាន':'addr','ក្រុមជនជាតិ':'eth','ពិការភាព':'dis','សេចក្តីផ្សេងៗ':'note'};
@@ -592,13 +616,19 @@ import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmai
 import {getDatabase,ref,set,onValue} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 const cfg={apiKey:"AIzaSyCkT1gWT6XRR_6dGMypglZHargYVkWOr8I",authDomain:"save-the-code-for-the-program.firebaseapp.com",databaseURL:"https://save-the-code-for-the-program-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"save-the-code-for-the-program",storageBucket:"save-the-code-for-the-program.firebasestorage.app",messagingSenderId:"414183015643",appId:"1:414183015643:web:854549dbfc452b9a8278fe"};
 const app=initializeApp(cfg),auth=getAuth(app),db=getDatabase(app),$=s=>document.querySelector(s),st=t=>{$('#cld').textContent=t};
-let uid=null,off=null,tm=null,lastSent=0;
-async function push(){if(!uid)return;st('☁ កំពុងរក្សាទុក...');try{lastSent=getTs();await set(ref(db,'readingApp/'+uid),{ts:lastSent,data:getJSON()});st('☁ ✓ បានរក្សាទុក')}catch(e){st('☁ ❌ កំហុស');console.error(e)}}
-window.cloud={push(){if(!uid)return;clearTimeout(tm);tm=setTimeout(push,800)}};
+let uid=null,off=null,tm=null,lastSent=0,pending=false,pushing=false,needAgain=false;
+async function push(){if(!uid)return;if(pushing){needAgain=true;return}clearTimeout(tm);tm=null;pushing=true;st('☁ កំពុងរក្សាទុក...');try{const ts=getTs();lastSent=ts;window._cloudMaxTs=Math.max(window._cloudMaxTs||0,ts);await set(ref(db,'readingApp/'+uid),{ts,data:getJSON()});pending=false;st('☁ ✓ បានរក្សាទុក')}catch(e){st('☁ ❌ កំហុស');console.error(e)}finally{pushing=false;if(needAgain){needAgain=false;push()}}}
+window.cloud={push(){pending=true;if(!uid)return;clearTimeout(tm);tm=setTimeout(push,350)},flush(){if(uid&&(pending||tm)){clearTimeout(tm);tm=null;push()}}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')window.cloud.flush()});
+window.addEventListener('pagehide',()=>window.cloud.flush());
+window.addEventListener('beforeunload',()=>window.cloud.flush());
 onAuthStateChanged(auth,u=>{if(off){off();off=null}uid=u?u.uid:null;if(!u){st('☁ ចូលគណនីក្លោដ');return}
  st('☁ កំពុងតភ្ជាប់...');let first=true;
  off=onValue(ref(db,'readingApp/'+uid),snap=>{const v=snap.val(),f=first;first=false;
   if(!v){push();return}
+  window._cloudMaxTs=Math.max(window._cloudMaxTs||0,v.ts||0);
+  if(pending||pushing||tm){if(v.ts===lastSent)st('☁ ✓ បានរក្សាទុក');return}
+  if(v.ts===lastSent){st('☁ ✓ បានរក្សាទុក');return}
   if(v.ts>getTs()){applyRemote(JSON.parse(v.data));lastSent=v.ts;st('☁ ✓ ធ្វើបច្ចុប្បន្នភាពពីក្លោដ')}
   else if(v.ts<getTs()&&getTs()!==lastSent){if(f){askConfirm('ទិន្នន័យក្នុងកុំព្យូទ័រនេះថ្មីជាងក្លោដ។\nយល់ព្រម = ជំនួសទិន្នន័យក្លោដ\nបោះបង់ = យកទិន្នន័យក្លោដមកជំនួស').then(ok=>{if(!ok){applyRemote(JSON.parse(v.data));lastSent=v.ts;st('☁ ✓ យកទិន្នន័យពីក្លោដ')}else push()})}else push()}
   else st('☁ ✓ ភ្ជាប់ហើយ')},e=>st('☁ ❌ '+e.code))});
