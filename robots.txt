@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://trachprimaryschool-ux.github.io/rd-fnak/sitemap.xml
