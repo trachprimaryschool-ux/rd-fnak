@@ -705,7 +705,7 @@ async function shareClassLink(){const p=P(),x=X();if(!p||!x){showMsg('សូម�
  else showMsg('🔗 បានចម្លងសារ + លីញលទ្ធផលថ្នាក់ (សូមចូលគណនីក្លោដដើម្បីប្រើលីញអាប់ដេតអូតូ)')}
 function renderStudentCard(d,opts){
  opts=opts||{};const main=$('#main'),r=d.rw,gCol=GC[r[12]]||'#e2e8f0',mgCol=GC[r[15]]||'#e2e8f0',reqs=String(d.rq||'').split('\n').map(x=>x.trim()).filter(Boolean);
- const gr=r[12]||'';const pr=r[18]?(_PRAISE.F):_PRAISE[gr]||{t:'📝 ការវាយតម្លៃការអាន',lbl:'លិខិតលើកទឹកចិត្ត',m:'សូមលើកទឹកចិត្តកូនឱ្យបន្តការអានជារៀងរាល់ថ្ងៃ ដើម្បីបង្កើនជំនាញអំណានកាន់តែប្រសើរ។',bg:'var(--sf2)',bd:'var(--bd)',btnCol:'var(--ac)'};
+ const gr=r[12]||'',isNr=(r[17]===true||r[18]==='nr');const pr=isNr?(_PRAISE.F):_PRAISE[gr]||{t:'📝 ការវាយតម្លៃការអាន',lbl:'លិខិតលើកទឹកចិត្ត',m:'សូមលើកទឹកចិត្តកូនឱ្យបន្តការអានជារៀងរាល់ថ្ងៃ ដើម្បីបង្កើនជំនាញអំណានកាន់តែប្រសើរ។',bg:'var(--sf2)',bd:'var(--bd)',btnCol:'var(--ac)'};
  const ctRaw=String(d.ct||'').trim(),ctHref=ctRaw?(/^(https?:|tel:|mailto:)/i.test(ctRaw)?ctRaw:(/^\+?[\d\s-]{7,}$/.test(ctRaw)?'tel:'+ctRaw.replace(/\s+/g,''):'https://'+ctRaw)):'';
  const exText=String(d.ex||'').replace(/\s*—\s*undefined$/,'');
  const openWs=opts.openTab==='ws';
@@ -735,13 +735,13 @@ function _renderClassPayload(d,isLive){
    lastQ=q;
    const items=(d.rws||[]).map((r,idx)=>({r,idx})).filter(({r})=>!q||String(r[0]).includes(q)||String(r[1]).toLowerCase().includes(q.toLowerCase()));
    $('#shTb').innerHTML=items.map(({r,idx})=>{
-    const gr=r[12]||'',pr=r[18]?_PRAISE.F:(_PRAISE[gr]||{lbl:'លិខិត',bd:'var(--ac)',btnCol:'var(--ac)'});
-    const evLbl=r[18]?'❤️ លើកទឹកចិត្ត':(gr==='A'||gr==='B'||gr==='C'?'🏆 លិខិតសរសើរ':(gr==='D'||gr==='E'?'💪 លិខិតជំរុញ':'❤️ លើកទឹកចិត្ត'));
+    const gr=r[12]||'',isNr=(r[17]===true||r[18]==='nr'),pr=isNr?_PRAISE.F:(_PRAISE[gr]||{lbl:'លិខិត',bd:'var(--ac)',btnCol:'var(--ac)'});
+    const evLbl=isNr?'❤️ លើកទឹកចិត្ត':(gr==='A'||gr==='B'||gr==='C'?'🏆 លិខិតសរសើរ':(gr==='D'||gr==='E'?'💪 លិខិតជំរុញ':'❤️ លើកទឹកចិត្ត'));
     return`<tr><td>${esc(r[0])}</td><td class="L"><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td>${esc(r[10])}</td><td>${esc(r[11])}</td><td style="background:${GC[r[12]]||''};font-weight:700">${esc(r[12])}</td><td>${esc(r[14]==='x'?'មិនបានប្រឡង':r[14])}</td><td style="background:${GC[r[15]]||''};font-weight:700">${esc(r[15])}</td><td class="L" style="font-size:11.5px">${esc(r[16])}</td><td style="text-align:center"><div style="display:flex;gap:5px;justify-content:center;flex-wrap:nowrap"><button type="button" class="g" data-stu-ev="${idx}" style="padding:4px 9px;font-size:11.5px;white-space:nowrap;border-color:${pr.bd||'var(--ac)'};color:${pr.btnCol||'var(--ac)'};font-weight:700">${evLbl}</button><button type="button" class="g" data-stu-ws="${idx}" style="padding:4px 9px;font-size:11.5px;white-space:nowrap;border-color:var(--ac);color:var(--ac);font-weight:700">📄 សន្លឹកលទ្ធផលអាន</button></div></td></tr>`;
    }).join('')||'<tr><td colspan="10" class="mu">រកមិនឃើញសិស្ស</td></tr>';
    const openStu=(idx,openTab)=>{
     const r=d.rws[idx];if(!r)return;
-    const rm=(d.rms&&d.rms[idx])||{m:{},end:null,nr:!!r[18]};
+    const rm=(d.rms&&d.rms[idx])||{m:{},end:null,nr:(r[17]===true||r[18]==='nr')};
     const stuD={v:2,sc:d.sc,ds:d.ds,gr:d.gr,tc:d.tc,ct:d.ct||'',cl:d.cl,ex:exText,dt:d.dt,nm:r[1],sx:r[2],rw:r,rq:d.rq||'',pt:d.pt||'',rn:d.rn||null,rm};
     renderStudentCard(stuD,{onBack:showClassTable,openTab});
    };
