@@ -122,23 +122,156 @@ dialog{background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-ra
 .rc{position:relative;display:inline-block;line-height:1}.rc::after{content:'';position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border:2px solid #dc2626;border-radius:50%;pointer-events:none}
 .af{display:block;line-height:1.35;overflow-wrap:break-word;word-break:normal}.sheet td input.oi.af{height:18px}
 .smt{border-collapse:collapse;margin:8px auto;font-size:12px}.smt th,.smt td{border:1px solid var(--tb);padding:4px 12px;text-align:center;line-height:1.5}.smt th{background:var(--th)}.smt .lb{font-weight:700;background:var(--ac2)}.pg .smt th,.pg .smt td{border-color:#334155;color:#111}.pg .smt th{background:#e2e8f0}.pg .smt .lb{background:#eef2ff}
+
+/* Cloud Multi-Account Modal */
+dialog#lg,dialog#pinDlg{width:min(520px,94vw);max-height:90vh;overflow-y:auto;padding:0;border:1px solid var(--bd);border-radius:20px;background:var(--sf);color:var(--tx);box-shadow:0 24px 64px rgba(2,6,23,.32);font-family:"Kantumruy Pro","Khmer OS Siemreap","Siemreap",system-ui,sans-serif}
+dialog#lg::backdrop,dialog#pinDlg::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(4px)}
+.cm-hd{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--bd);position:sticky;top:0;background:var(--sf);z-index:2;border-radius:20px 20px 0 0}
+.cm-hd h3{margin:0;font-size:15px;display:flex;align-items:center;gap:8px;color:var(--tx)}
+.cm-x{width:34px;height:34px;border-radius:10px;border:1px solid var(--bd);background:var(--sf2);color:var(--tx);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.cm-x:hover{background:rgba(220,38,38,.12);border-color:rgba(220,38,38,.35);color:var(--er)}
+.cm-bd{padding:16px 20px 18px;display:flex;flex-direction:column;gap:14px}
+.cm-sec{background:var(--sf2);border:1px solid var(--bd);border-radius:14px;padding:13px 14px}
+.cm-stitle{font-size:13px;font-weight:700;color:var(--tx);margin:0 0 9px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cm-active{background:var(--ac2);border:1px solid rgba(99,102,241,.28);border-radius:14px;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cm-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;font-size:11.5px;font-weight:700;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
+:root[data-theme=dark] .cm-badge{background:rgba(16,185,129,.16);color:#34d399;border-color:rgba(52,211,153,.35)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cm-badge{background:rgba(16,185,129,.16);color:#34d399;border-color:rgba(52,211,153,.35)}}
+.cm-acc-list{display:flex;flex-direction:column;gap:7px;margin-top:9px}
+.cm-acc{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:11px;background:var(--sf);border:1px solid var(--bd);flex-wrap:wrap}
+.cm-acc.cur{border-color:#10b981;background:rgba(16,185,129,.06)}
+.cm-acc-info{min-width:0;flex:1}
+.cm-acc-email{font-size:12.5px;font-weight:700;word-break:break-all;color:var(--tx)}
+.cm-acc-cls{font-size:11.5px;color:var(--mu)}
+.cm-ft{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 20px;border-top:1px solid var(--bd);background:var(--sf);border-radius:0 0 20px 20px}
+.btn-danger-soft{background:rgba(220,38,38,.1);color:var(--er);border:1px solid rgba(220,38,38,.28);border-radius:11px;padding:8px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:all .15s}
+.btn-danger-soft:hover{background:rgba(220,38,38,.18);border-color:rgba(220,38,38,.45)}
+.cm-inp{width:100%;padding:8px 11px;border-radius:10px;border:1.5px solid var(--bd);background:var(--sf);color:var(--tx);font:inherit;font-size:13px}
+.cm-inp:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px rgba(99,102,241,.16)}
+.cm-grid{display:flex;flex-direction:column;gap:8px}
+.cm-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cm-hint{font-size:12px;color:var(--mu);margin:0;line-height:1.55}
+.cm-msg{font-size:12.5px;min-height:1.2em;margin:0;font-weight:600}
+.cm-msg.err{color:var(--er)}.cm-msg.ok{color:var(--ok)}
+.cm-btn-sm{padding:5px 10px;font-size:12px;border-radius:9px;font-weight:600}
+.cm-del{width:28px;height:28px;padding:0;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.cm-acc-act{display:flex;gap:6px;align-items:center}
 </style></head><body class="">
 <aside id="side"><div class="sbtop"><img class="logo" alt="" src="data:image/jpeg;base64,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"><div><b>ប្រឡងល្បឿនអំណាន</b><span id="cls2">ថ្នាក់ទី៤ • បឋមសិក្សា</span></div></div>
 <div class="gh">ម៉ឺនុយ</div><div id="nav"></div></aside>
 <div class="wrap"><header><button id="ham" title="បើក / បិទម៉ឺនុយ"><i></i><i></i><i></i></button><img class="logo" alt="" src="data:image/jpeg;base64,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">
 <h1 class="moul">ប្រព័ន្ធកត់ត្រាប្រឡងល្បឿនអំណាន</h1><span class="pill" id="cls"></span><button class="pill" id="thm" style="background:var(--sf2);border-color:var(--bd);color:var(--tx);font:inherit;font-size:12px;font-weight:700;cursor:pointer;margin-left:auto" title="ប្តូរពន្លឺ/ងងឹត">🌙 ងងឹត</button><button class="pill" id="cld" style="background:#eef2ff;border-color:#c7d2fe;color:#3730a3;font:inherit;font-size:12px;font-weight:700;cursor:pointer">☁ ចូលគណនីក្លោដ</button></header>
 <main id="main"></main></div>
-<dialog id="lg"><h3 class="moul" style="font-size:14px;margin:0 0 10px">☁ ភ្ជាប់ក្លោដ (Firebase)</h3>
-<div id="lgin"><p class="mu">ចូលគណនីដូចគ្នានៅកុំព្យូទ័រនីមួយៗ ដើម្បីឱ្យទិន្នន័យដូចគ្នា។</p><div class="row"><input id="lge" type="email" placeholder="អ៊ីមែល" style="width:100%"></div><div class="row"><input id="lgp" type="password" placeholder="ពាក្យសម្ងាត់ (យ៉ាងតិច ៦ តួ)" style="width:100%"></div><div class="row"><button class="b" id="lgi">ចូល</button><button class="g" id="lgs">បង្កើតគណនីថ្មី</button></div></div>
-<div id="lgout" style="display:none"><p>បានចូល៖ <b id="lgwho"></b></p><button class="g" id="lgo">ចេញពីគណនី</button></div>
-<p id="lgm" style="color:var(--er);min-height:1.5em"></p><button class="g" id="lgx">បិទ</button></dialog><dialog id="md"><h3 class="moul" id="mdt" style="font-size:14px;margin:0 0 12px"></h3><div class="mgrid" id="mdb"></div><div class="row" style="margin-top:12px"><button class="g" data-mv="x">មិនបានប្រឡង</button><button class="g" data-mv="">⌫ លុបពិន្ទុ</button><button class="g" id="mdx">បិទ</button></div></dialog><dialog id="sg"><h3 class="moul" id="sgt" style="font-size:14px;margin:0 0 10px"></h3><canvas id="sgc" width="600" height="220"></canvas><div class="row" style="margin-top:10px"><label>ពណ៌ <input type="color" id="sgcol"></label><button class="g" data-sc="#111111" style="background:#111;width:26px;height:26px;padding:0;border-radius:50%"></button><button class="g" data-sc="#1d4ed8" style="background:#1d4ed8;width:26px;height:26px;padding:0;border-radius:50%"></button><button class="g" data-sc="#dc2626" style="background:#dc2626;width:26px;height:26px;padding:0;border-radius:50%"></button><label>កម្រាស់ <input type="range" id="sgw" min="1" max="10"></label><label>ទំហំបង្ហាញ <input type="range" id="sgs" min="14" max="90"></label></div><div class="row" style="margin-top:10px"><button class="b" id="sgOk">✓ រក្សាទុក</button><button class="g" id="sgClr">↺ សម្អាតគំនូរ</button><button class="g d" id="sgDel">លុបហត្ថលេខា</button><button class="g" id="sgX">បិទ</button></div><p class="mu" style="margin:0">ចុះហត្ថលេខាដោយ mouse ម្រាមដៃ ឬប៊ិច (អេក្រង់ប៉ះ)។ កុំគូសហួសគែមស៊ុម ព្រោះផ្នែកដែលហួសនឹងត្រូវកាត់។</p></dialog><div id="pop"></div><div id="toast" style="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;z-index:50;display:none;box-shadow:0 8px 24px #0004"></div><dialog id="dtp"><h3 class="moul" style="font-size:14px;margin:0 0 10px">📅 ជ្រើសរើសថ្ងៃខែឆ្នាំ</h3><div class="row"><input type="date" id="dtpi" style="width:100%"></div><div id="dtpp" style="margin:10px 0;padding:10px;border:1px dashed var(--bd);border-radius:10px;font-size:13px;line-height:1.8;text-align:right"></div><div class="row" style="justify-content:flex-end;margin:0"><button class="g" id="dtpClr">↺ ថ្ងៃទទេ (......)</button><button class="g" id="dtpX">បិទ</button><button class="b" id="dtpOk">✓ យល់ព្រម</button></div></dialog><dialog id="cfd"><p id="cfm" style="margin:0 0 14px;white-space:pre-line"></p><div class="row" style="justify-content:flex-end;margin:0"><button class="g" id="cfNo">បោះបង់</button><button class="b" id="cfOk">យល់ព្រម</button></div></dialog><div id="xs" class="xs"></div><style id="pgs"></style>
+<dialog id="lg">
+ <div class="cm-hd">
+  <h3 class="moul">☁ ភ្ជាប់ក្លោដ (Firebase)</h3>
+  <button type="button" class="cm-x" id="lgxTop" title="បិទ">✕</button>
+ </div>
+ <div class="cm-bd">
+  <!-- Logged-out Login Form -->
+  <div id="lgin" class="cm-sec">
+   <p class="cm-hint" style="margin-bottom:10px">ចូលគណនីតាមអ៊ីមែលរបស់ថ្នាក់នីមួយៗ ដើម្បីឱ្យទិន្នន័យរក្សាទុកដាច់ដោយឡែក និងធ្វើបច្ចុប្បន្នភាពលើគ្រប់ឧបករណ៍។</p>
+   <div class="cm-grid">
+    <input id="lge" class="cm-inp" type="email" placeholder="អ៊ីមែល (ឧ. teacher4a@school.com)" autocomplete="email">
+    <input id="lgp" class="cm-inp" type="password" placeholder="ពាក្យសម្ងាត់ (យ៉ាងតិច ៦ តួ)" autocomplete="current-password">
+    <div class="cm-row" style="margin-top:2px">
+     <button type="button" class="b" id="lgi" style="flex:1;justify-content:center">ចូលគណនី</button>
+     <button type="button" class="g" id="lgs" style="flex:1;justify-content:center">បង្កើតគណនីថ្មី</button>
+    </div>
+   </div>
+  </div>
+
+  <!-- Logged-in Dashboard -->
+  <div id="lgout" style="display:none;flex-direction:column;gap:14px">
+   <!-- Active Account Card -->
+   <div class="cm-active">
+    <div style="min-width:0;flex:1">
+     <div class="cm-badge">● កំពុងភ្ជាប់</div>
+     <div id="lgwho" style="font-size:13.5px;font-weight:700;margin-top:6px;word-break:break-all"></div>
+     <div id="lgcls" style="font-size:12px;color:var(--mu);margin-top:2px"></div>
+    </div>
+    <div style="font-size:26px;opacity:.85">☁️</div>
+   </div>
+
+   <!-- Multi-Account Switcher -->
+   <div class="cm-sec">
+    <div class="cm-stitle"><span>👥 គណនី/ថ្នាក់ផ្សេងទៀតដែលបានភ្ជាប់</span></div>
+    <div class="cm-row" style="margin-bottom:6px">
+     <input id="lgAddEmail" class="cm-inp" type="email" placeholder="បញ្ចូល Email ថ្នាក់ផ្សេង..." style="flex:2;min-width:170px">
+     <input id="lgAddCls" class="cm-inp" type="text" placeholder="ឈ្មោះថ្នាក់ (ឧ. 4-ខ)" style="flex:1;min-width:95px">
+    </div>
+    <button type="button" class="b cm-btn-sm" id="lgAddBtn">＋ ភ្ជាប់ Email</button>
+    <div id="lgAccList" class="cm-acc-list"></div>
+    <p class="cm-hint" style="margin-top:6px">💡 ថ្នាក់នីមួយៗប្រើទិន្នន័យដាច់ពីគ្នា ១០០% (បញ្ជីសិស្ស ពិន្ទុ អត្ថបទ អវត្តមាន) មិនរត់ចូលគ្នាឡើយ។</p>
+   </div>
+
+   <!-- Security / PIN or Password Verification -->
+   <div class="cm-sec">
+    <div class="cm-stitle">
+     <span>🔒 សុវត្ថិភាព និងលេខកូដគណនី</span>
+     <span id="lgPinState" style="font-size:11px;font-weight:600;color:var(--mu)"></span>
+    </div>
+    <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;cursor:pointer;margin:0 0 10px;padding:8px 10px;border-radius:10px;background:var(--sf);border:1px solid var(--bd);color:var(--tx)">
+     <input id="lgRememberDev" type="checkbox" checked style="width:16px;height:16px;accent-color:var(--ac);cursor:pointer;flex:none">
+     <span>ចងចាំឧបករណ៍នេះ (មិនបាច់សួរលេខកូដពេលប្ដូរថ្នាក់)</span>
+    </label>
+    <div class="cm-grid">
+     <input id="lgPinOld" class="cm-inp" type="password" placeholder="លេខកូដចាស់ (ទទេបើទើបកំណត់លើកដំបូង)" style="display:none">
+     <input id="lgPinNew" class="cm-inp" type="password" placeholder="លេខកូដថ្មី (PIN ៤-៦ ខ្ទង់ ឬ Password)">
+     <input id="lgPinCfm" class="cm-inp" type="password" placeholder="បញ្ជាក់លេខកូដថ្មី">
+     <div class="cm-row">
+      <button type="button" class="b cm-btn-sm" id="lgPinSave">💾 រក្សាទុកលេខកូដ</button>
+      <button type="button" class="g cm-btn-sm d" id="lgPinClr" style="display:none">លុបលេខកូដ</button>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <p id="lgm" class="cm-msg err"></p>
+ </div>
+ <div class="cm-ft">
+  <button type="button" class="btn-danger-soft" id="lgo" style="display:none">ចេញពីគណនី</button>
+  <button type="button" class="g" id="lgx" style="margin-left:auto">បិទ</button>
+ </div>
+</dialog>
+
+<dialog id="pinDlg">
+ <div class="cm-hd">
+  <h3 class="moul">🔐 ផ្ទៀងផ្ទាត់លេខកូដដើម្បីប្ដូរថ្នាក់</h3>
+  <button type="button" class="cm-x" id="pinX">✕</button>
+ </div>
+ <div class="cm-bd">
+  <p id="pinDesc" class="cm-hint" style="font-size:13px"></p>
+  <div class="cm-grid">
+   <label id="pinLbl" style="font-size:12.5px;font-weight:700;display:flex;flex-direction:column;gap:4px">
+    លេខកូដ PIN / ពាក្យសម្ងាត់ការពារថ្នាក់
+    <input id="pinInp" class="cm-inp" type="password" placeholder="បញ្ចូល PIN ឬ ពាក្យសម្ងាត់...">
+   </label>
+   <label id="pinFbLbl" style="font-size:12.5px;font-weight:700;display:flex;flex-direction:column;gap:4px;display:none">
+    ពាក្យសម្ងាត់ Firebase របស់ Email នេះ
+    <input id="pinFbInp" class="cm-inp" type="password" placeholder="បញ្ចូលពាក្យសម្ងាត់គណនី Firebase...">
+   </label>
+  </div>
+  <p id="pinMsg" class="cm-msg err"></p>
+ </div>
+ <div class="cm-ft">
+  <button type="button" class="g" id="pinNo">បោះបង់</button>
+  <button type="button" class="b" id="pinOk">✓ ផ្ទៀងផ្ទាត់ និងប្ដូរគណនី</button>
+ </div>
+</dialog><dialog id="md"><h3 class="moul" id="mdt" style="font-size:14px;margin:0 0 12px"></h3><div class="mgrid" id="mdb"></div><div class="row" style="margin-top:12px"><button class="g" data-mv="x">មិនបានប្រឡង</button><button class="g" data-mv="">⌫ លុបពិន្ទុ</button><button class="g" id="mdx">បិទ</button></div></dialog><dialog id="sg"><h3 class="moul" id="sgt" style="font-size:14px;margin:0 0 10px"></h3><canvas id="sgc" width="600" height="220"></canvas><div class="row" style="margin-top:10px"><label>ពណ៌ <input type="color" id="sgcol"></label><button class="g" data-sc="#111111" style="background:#111;width:26px;height:26px;padding:0;border-radius:50%"></button><button class="g" data-sc="#1d4ed8" style="background:#1d4ed8;width:26px;height:26px;padding:0;border-radius:50%"></button><button class="g" data-sc="#dc2626" style="background:#dc2626;width:26px;height:26px;padding:0;border-radius:50%"></button><label>កម្រាស់ <input type="range" id="sgw" min="1" max="10"></label><label>ទំហំបង្ហាញ <input type="range" id="sgs" min="14" max="90"></label></div><div class="row" style="margin-top:10px"><button class="b" id="sgOk">✓ រក្សាទុក</button><button class="g" id="sgClr">↺ សម្អាតគំនូរ</button><button class="g d" id="sgDel">លុបហត្ថលេខា</button><button class="g" id="sgX">បិទ</button></div><p class="mu" style="margin:0">ចុះហត្ថលេខាដោយ mouse ម្រាមដៃ ឬប៊ិច (អេក្រង់ប៉ះ)។ កុំគូសហួសគែមស៊ុម ព្រោះផ្នែកដែលហួសនឹងត្រូវកាត់។</p></dialog><div id="pop"></div><div id="toast" style="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;z-index:50;display:none;box-shadow:0 8px 24px #0004"></div><dialog id="dtp"><h3 class="moul" style="font-size:14px;margin:0 0 10px">📅 ជ្រើសរើសថ្ងៃខែឆ្នាំ</h3><div class="row"><input type="date" id="dtpi" style="width:100%"></div><div id="dtpp" style="margin:10px 0;padding:10px;border:1px dashed var(--bd);border-radius:10px;font-size:13px;line-height:1.8;text-align:right"></div><div class="row" style="justify-content:flex-end;margin:0"><button class="g" id="dtpClr">↺ ថ្ងៃទទេ (......)</button><button class="g" id="dtpX">បិទ</button><button class="b" id="dtpOk">✓ យល់ព្រម</button></div></dialog><dialog id="cfd"><p id="cfm" style="margin:0 0 14px;white-space:pre-line"></p><div class="row" style="justify-content:flex-end;margin:0"><button class="g" id="cfNo">បោះបង់</button><button class="b" id="cfOk">យល់ព្រម</button></div></dialog><div id="xs" class="xs"></div><style id="pgs"></style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
-const KEY='reading-app-v1',TABS=[['st','👥 បញ្ជីឈ្មោះសិស្ស'],['ps','📝 អត្ថបទប្រឡង'],['xm','🗂 ការប្រឡង'],['ex','🎙️ ស្រង់ពិន្ទុអាន'],['mt','🔢 ដាក់ពិន្ទុគណិតវិទ្យា'],['rs','📊 ពិន្ទុ និងលទ្ធផល'],['at','🗓 បញ្ជីអវត្តមាន'],['lt','✉️ លិខិតជូនមាតាបិតា'],['cf','⚙️ ការកំណត់']];
+const BASE_KEY='reading-app-v1',ACTIVE_KEY_META='reading-app-active-email-key',LINKED_ACC_KEY='reading-app-linked-accounts';
+const emailToKey=e=>String(e||'').trim().toLowerCase().replace(/[^a-z0-9]/g,'_').replace(/_+/g,'_').replace(/^_|_$/g,'')||'guest';
+let KEY=BASE_KEY+(localStorage.getItem(ACTIVE_KEY_META)?'::'+localStorage.getItem(ACTIVE_KEY_META):'');
+window.getAppKey=()=>KEY;
+window.setAppEmailKey=ek=>{const next=ek?BASE_KEY+'::'+ek:BASE_KEY;KEY=next;try{if(ek)localStorage.setItem(ACTIVE_KEY_META,ek);else localStorage.removeItem(ACTIVE_KEY_META)}catch(e){}};
+window.loadLocalForKey=ek=>{const k=ek?BASE_KEY+'::'+ek:BASE_KEY;let raw=null;try{raw=localStorage.getItem(k)}catch(e){}return raw?JSON.parse(raw):null};
+window.getLocalIdbForKey=ek=>_idbGet(ek?BASE_KEY+'::'+ek:BASE_KEY);
+const TABS=[['st','👥 បញ្ជីឈ្មោះសិស្ស'],['ps','📝 អត្ថបទប្រឡង'],['xm','🗂 ការប្រឡង'],['ex','🎙️ ស្រង់ពិន្ទុអាន'],['mt','🔢 ដាក់ពិន្ទុគណិតវិទ្យា'],['rs','📊 ពិន្ទុ និងលទ្ធផល'],['at','🗓 បញ្ជីអវត្តមាន'],['lt','✉️ លិខិតជូនមាតាបិតា'],['cf','⚙️ ការកំណត់']];
 const F=['name','sex','dob','age','pob','father','fjob','mother','mjob','addr','eth','dis','note'];
 const FH=['នាមត្រកូល និងនាម','ភេទ','ថ្ងៃខែឆ្នាំកំណើត','អាយុ','ទីកន្លែងកំណើត','ឈ្មោះឪពុក','មុខរបរ','ឈ្មោះម្តាយ','មុខរបរ','លំនៅដ្ឋាន','ក្រុមជនជាតិ','ពិការភាព','សេចក្តីផ្សេងៗ'];
 const OPT=['ខុស','រំលង','ថែម','ថយក្រោយ'];
@@ -159,7 +292,7 @@ let _localDirty=false;
 const save=()=>{_localDirty=true;S._ts=Math.max(Date.now(),(S._ts||0)+1,(window._cloudMaxTs||0)+1);const j=JSON.stringify(S);try{localStorage.setItem(KEY,j)}catch(e){}_idbPut(KEY,j);if(window.cloud)cloud.push()};
 _idbGet(KEY).then(j=>{if(!j||_localDirty)return;try{const o=JSON.parse(j);if((o._ts||0)>(S._ts||0)){mig(o);Object.assign(S,o);try{localStorage.setItem(KEY,j)}catch(e){}applyPrintFont();if(!tRun&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))render()}}catch(e){}});
 window.getTs=()=>S._ts||0;window.getJSON=()=>JSON.stringify(S);
-window.resetLocalState=()=>{_localDirty=false;const keepTheme=S.theme,keepPf=S.pfont;S={cls:'',students:[],passages:[],res:{},att:{},exams:[],lt:{date:'',req:DEFREQ,pg:true},level:0,th:{},mt:{},ot:{},mx:10,mth:[90,80,70,60,50],info:{district:'',group:'',school:'',teacher:'',director:'',place:'',shareUrl:'https://trachprimaryschool-ux.github.io/rd-fnak/',contactUrl:''},_ts:0};if(keepTheme)S.theme=keepTheme;if(keepPf)S.pfont=keepPf;pid=null;eid=null;sid=null;sel=null;mSel=null;lQ='';eQ='';mQ='';if(ltSel)ltSel.clear();tab='st';clearInterval(tRun);tRun=null;try{localStorage.removeItem(KEY)}catch(e){}_idbDel(KEY);applyPrintFont();sgVars();render()};
+window.resetLocalState=(opts)=>{opts=opts||{};_localDirty=false;const keepTheme=S.theme,keepPf=S.pfont;S={cls:'',students:[],passages:[],res:{},att:{},exams:[],lt:{date:'',req:DEFREQ,pg:true},level:0,th:{},mt:{},ot:{},mx:10,mth:[90,80,70,60,50],info:{district:'',group:'',school:'',teacher:'',director:'',place:'',shareUrl:'https://trachprimaryschool-ux.github.io/rd-fnak/',contactUrl:''},_ts:0};if(keepTheme)S.theme=keepTheme;if(keepPf)S.pfont=keepPf;pid=null;eid=null;sid=null;sel=null;mSel=null;lQ='';eQ='';mQ='';if(ltSel)ltSel.clear();tab='st';clearInterval(tRun);tRun=null;if(!opts.keepStorage){try{localStorage.removeItem(KEY)}catch(e){}_idbDel(KEY)}applyPrintFont();sgVars();if(!opts.skipRender)render()};
 window.applyRemote=o=>{if(!o||((S._ts||0)>=(o._ts||0)))return;mig(o);Object.assign(S,o);const j=JSON.stringify(S);try{localStorage.setItem(KEY,j)}catch(e){}_idbPut(KEY,j);applyPrintFont();if(!tRun&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))render()};
 const uid=()=>Math.random().toString(36).slice(2,9);
 let _tt=null;function showMsg(m){const t=$('#toast');if(!t)return;t.textContent=m;t.style.display='block';clearTimeout(_tt);_tt=setTimeout(()=>t.style.display='none',3200)}window.showMsg=showMsg;
@@ -303,7 +436,7 @@ function topHTML(t){const I=S.info;return`<div class="sh"><div class="moul" styl
 function sigBlocks(st){const I=S.info;return`<div class="sig" style="font-size:13px"><div>បានឃើញ និងឯកភាព<br><span class="moul">${esc(I.dirTitle||'នាយកសាលា')}</span>${sgArea('dir',st)}${dName(I.director)}</div><div>បានពិនិត្យភាពត្រឹមត្រូវ<br><span class="moul">ប្រធាន/អនុប្រធាន គណៈកម្មការ</span>${sgArea('com',st)}</div><div><span class="moul">គ្រូបន្ទុកថ្នាក់</span>${sgArea('tch',st)}<b>${esc(I.teacher)}</b></div></div>`}
 function sigHTML(st){return`<div style="display:flex;justify-content:flex-end;margin-top:10px"><div class="sh${st?'':' dtpick'}" style="text-align:center;font-size:13px;line-height:1.8;min-width:34%${st?'':';cursor:pointer'}" title="${st?'':'ចុចដើម្បីជ្រើសរើសថ្ងៃទី'}">${sigDateLines().map(esc).join('<br>')}</div></div>`+sigBlocks(st)}
 function vRs(){if(!X()&&S.exams.length)eid=S.exams[0].id;const p=P(),rw=rowsR();
- $('#main').innerHTML=`<div class="card noprint"><div class="row"><select id="rp">${S.exams.map(x=>`<option value="${x.id}"${x.id==eid?' selected':''}>${esc(xlab(x))}${x.open?'':' (បិទ)'}</option>`).join('')}</select><button class="b" id="rPdf">⬇ ទាញយក PDF / PNG (HD ច្បាស់)</button><button class="g" id="rExp">⬇ Excel (ExcelJS)</button><button class="g" id="rShare">🔗 ចម្លងលីញលទ្ធផលថ្នាក់</button>${fontSel()}<button class="g" id="bkE">💾 Backup (JSON)</button><label class="g">↩ Restore<input type="file" accept=".json" hidden id="bkI"></label></div><span class="mu">ពិន្ទុគណិតដាក់នៅផ្ទាំង ២.៣ (ឬវាយក្នុងតារាងបាន) • «ផ្សេងៗ» វាយបញ្ចូលក្នុងតារាងបាន${S.exams.length?'':' • មិនទាន់មានការប្រឡង'}</span><div id="exp"></div></div>
+ $('#main').innerHTML=`<div class="card noprint"><div class="row"><select id="rp">${S.exams.map(x=>`<option value="${x.id}"${x.id==eid?' selected':''}>${esc(xlab(x))}${x.open?'':' (បិទ)'}</option>`).join('')}</select><button class="b" id="rPdf">⬇ ទាញយក PDF / PNG</button><button class="g" id="rExp">⬇ Excel (ExcelJS)</button><button class="g" id="rShare">🔗 ចម្លងលីញលទ្ធផលថ្នាក់</button>${fontSel()}<button class="g" id="bkE">💾 Backup (JSON)</button><label class="g">↩ Restore<input type="file" accept=".json" hidden id="bkI"></label></div><span class="mu">ពិន្ទុគណិតដាក់នៅផ្ទាំង ២.៣ (ឬវាយក្នុងតារាងបាន) • «ផ្សេងៗ» វាយបញ្ចូលក្នុងតារាងបាន${S.exams.length?'':' • មិនទាន់មានការប្រឡង'}</span><div id="exp"></div></div>
 <div class="card sheet">${topHTML()}${resSub()}<div class="tw"><table>${cg()}${thead()}<tbody>${rw.map((r,i)=>rowH(r,S.students[i].id,true)).join('')}</tbody></table></div>${sumHTML()}${sigHTML()}</div>`;afAll()}
 /* export 1440p */
 let EX=null;
@@ -311,29 +444,569 @@ function pagesInto(st,pgs,mk,items,tail){const nw=f=>{const o=mk(f);st.appendChi
  for(const h of items){cur.body.insertAdjacentHTML('beforeend',h);af(cur.body.lastElementChild);if(cur.pg.scrollHeight>cur.pg.clientHeight+1&&cur.body.children.length>1){cur.body.lastElementChild.remove();cur=nw(false);cur.body.insertAdjacentHTML('beforeend',h);af(cur.body.lastElementChild)}}
  if(tail){const tl=document.createElement('div');tl.className='tl';tl.innerHTML=tail;cur.pg.appendChild(tl);if(cur.pg.scrollHeight>cur.pg.clientHeight+1){tl.remove();const np=nw(false);for(let i=0;i<3&&cur.body.children.length>3;i++)np.body.insertBefore(cur.body.lastElementChild,np.body.firstChild);np.pg.appendChild(tl)}}}
 function _loadJs(urls){return new Promise((res,rej)=>{let i=0;const nx=()=>{if(i>=urls.length){rej(new Error('CDN'));return}const s=document.createElement('script');s.src=urls[i++];s.onload=()=>res();s.onerror=()=>{s.remove();nx()};document.head.appendChild(s)};nx()})}
-async function ensurePdfLibs(){
- if(!window.html2canvas)await _loadJs(['https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js','https://unpkg.com/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js','https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js']);
- if(!window.jspdf)await _loadJs(['https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js','https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js']);
- if(!window.html2canvas||!window.jspdf)throw new Error('library');
+/* ===== ULTRA-HD 300 DPI HTML5 CANVAS 2D ENGINE ===== */
+const C_LAND_W=3508,C_LAND_H=2480,C_PORT_W=2480,C_PORT_H=3508;
+function _cMake(land){
+ const cv=document.createElement('canvas');
+ cv.width=land?C_LAND_W:C_PORT_W;cv.height=land?C_LAND_H:C_PORT_H;
+ const ctx=cv.getContext('2d');
+ ctx.fillStyle='#ffffff';ctx.fillRect(0,0,cv.width,cv.height);
+ ctx.textBaseline='middle';
+ return {cv,ctx,W:cv.width,H:cv.height};
 }
-async function capture(st,pgs){pgs.forEach((o,i)=>o.pg.insertAdjacentHTML('beforeend',`<div class="pf">${i+1}/${pgs.length}</div>`));try{await document.fonts.ready}catch(e){}af(st);
- const cl=d=>{d.querySelectorAll('aside,header,main,#toast,#pop,dialog').forEach(x=>x.remove())};
- const out=[];for(const o of pgs){let c;try{c=await html2canvas(o.pg,{scale:2.5,backgroundColor:'#ffffff',onclone:cl})}catch(e){c=await html2canvas(o.pg,{scale:2,backgroundColor:'#ffffff',onclone:cl})}out.push(c)}st.innerHTML='';return out}
-async function buildPages(land,mk,items,tail){const st=$('#xs');st.innerHTML='';const pgs=[];pagesInto(st,pgs,mk,items,tail);return capture(st,pgs)}
-function expPanel(h,c,land){h.innerHTML=`<div class="card" style="margin-top:12px;border:2px solid var(--ac)"><div class="row"><b>📦 លទ្ធផលនៃការទាញយក</b><span class="mu">${c.length} ទំព័រ • ${c[0].width}×${c[0].height}px (HD ច្បាស់)</span></div><div class="row"><button class="b" id="exPdf">⬇ PDF (HD ច្បាស់)</button><button class="b" id="exPng">⬇ PNG (HD ច្បាស់)</button></div><div class="row" style="align-items:flex-start">${c.map(x=>`<img alt="" style="width:${land?300:200}px;border:1px solid var(--bd)" src="${x.toDataURL('image/jpeg',.5)}">`).join('')}</div></div>`;h.scrollIntoView({behavior:'smooth',block:'nearest'})}
-async function runExport(land,mk,items,tail,name){const h=$('#exp');h.innerHTML='<p class="mu">⏳ កំពុងរៀបចំឯកសារ...</p>';
- try{await ensurePdfLibs();const c=await buildPages(land,mk,items,tail);EX={c,land,name};expPanel(h,c,land)}catch(e){console.error(e);const msg=e&&e.message==='library'||e&&e.message==='CDN'?'ត្រូវការអ៊ីនធឺណិតដើម្បីផ្ទុកបណ្ណាល័យ PDF/PNG':'កំហុសបង្កើតរូបភាព: '+esc(e&&e.message||e);h.innerHTML=`<p class="mu">❌ មិនអាចរៀបចំឯកសារបានទេ (${msg}) សូមព្យាយាមម្តងទៀត។</p>`}}
-function expPassage(n){const p=PP();if(!p||!p.text.trim()){showMsg('សូមបញ្ចូលអត្ថបទជាមុនសិន');return}
- const [a,b]=range(p),I=S.info;let cum=0;const items=[];
- paras(p).slice(a-1,b).forEach((x,k)=>{let i=0;const st=cum,h=toks(x).map(t=>{if(!t[1])return esc(t[0]);i++;const g=st+i;return esc(t[0])+(n&&g%n==0?`<span class="cn">${kd(g)}</span>`:'')}).join('');cum+=i;items.push(`<div class="xp"><span class="xn">[${kd(a+k)}]</span>${h}<div class="xc">កថាខណ្ឌទី${kd(a+k)}៖ ${kd(i)} ពាក្យ • សរុបដល់ទីនេះ ${kd(cum)} ពាក្យ</div></div>`)});
- const head=`<div class="xh"><div class="moul" style="font-size:15px">ព្រះរាជាណាចក្រកម្ពុជា</div><div>ជាតិ &nbsp; សាសនា &nbsp; ព្រះមហាក្សត្រ</div></div><div style="font-size:13px;line-height:1.7">ក្រសួងអប់រំយុវជននិងកីឡា ស្រុក${esc(I.district)}<br>បឋមសិក្សា៖ ${esc(I.school)}</div><div class="xh moul" style="font-size:15px;margin:8px 0 2px">សន្លឹកអត្ថបទប្រឡងល្បឿនអំណាន ថ្នាក់ទី${esc(S.cls)}</div><div class="xh" style="font-size:19px;font-weight:700">${esc(p.title)}</div><div class="xh" style="font-size:12.5px;color:#475569;margin-bottom:10px">កថាខណ្ឌទី${kd(a)}-${kd(b)} • ចំនួនពាក្យសរុប ${kd(cum)} ពាក្យ • ពេលប្រឡង ${mins(p)}${n?' • ស្លាករាប់រាល់ '+kd(n)+' ពាក្យ':''}</div><hr style="border:0;border-top:1px solid #94a3b8;margin:0 0 10px">`;
- runExport(false,f=>{const pg=document.createElement('div');pg.className='pg';pg.innerHTML=(f?head:'')+'<div class="pb"></div>';return{pg,body:pg.lastChild}},items,'','អត្ថបទប្រឡង-'+(p.title||'passage'))}
-function expResults(){const p=P(),rw=rowsR();
- runExport(true,f=>{const pg=document.createElement('div');pg.className='pg l';pg.innerHTML=(f?topHTML()+resSub():'')+`<table class="xt">${cg()}${thead()}<tbody></tbody></table>`;return{pg,body:pg.querySelector('tbody')}},rw.map(r=>rowH(r,'',false)),sumHTML()+sigHTML(1),'បញ្ជីពិន្ទុអាន')}
-function savePdf(){if(EX.doc){dl(EX.name+'.pdf',EX.doc.output('blob'));return}const {jsPDF}=window.jspdf,L=EX.land,d=new jsPDF({orientation:L?'l':'p',unit:'pt',format:'a4'}),W=L?842:595,H=L?595:842;
- EX.c.forEach((c,i)=>{if(i)d.addPage();d.addImage(c.toDataURL('image/png'),'PNG',0,0,W,H,undefined,'FAST')});dl(EX.name+'.pdf',d.output('blob'))}
-async function savePng(){if(EX.pngs){if(!window.JSZip){showMsg('ត្រូវការអ៊ីនធឺណិតសម្រាប់ ZIP');return}const z=new JSZip();EX.pngs.forEach(q=>z.file(q.name,q.blob));dl(EX.name+'.zip',await z.generateAsync({type:'blob'}));return}const c=EX.c,w=c[0].width,k=document.createElement('canvas');k.width=w;k.height=c.reduce((a,x)=>a+x.height,0);if(k.height>30000){showMsg('PNG ច្រើនទំព័រពេក សូមប្រើ PDF ឬជ្រើសសិស្សតិចជាងនេះ');return}const g=k.getContext('2d');let y=0;c.forEach(x=>{g.drawImage(x,0,y);y+=x.height});
- k.toBlob(b=>dl(EX.name+'.png',b),'image/png')}
+function _cBodyFont(){return `"${pfName()}","Kantumruy Pro","Khmer OS Siemreap","Siemreap",sans-serif`}
+function _cMuolFont(){return `"Khmer OS Muol Light","Moul",serif`}
+function _cLine(ctx,x1,y1,x2,y2,col='#334155',lw=2){
+ ctx.save();ctx.imageSmoothingEnabled=false;ctx.strokeStyle=col;ctx.lineWidth=lw;
+ ctx.beginPath();ctx.moveTo(Math.round(x1)+0.5,Math.round(y1)+0.5);ctx.lineTo(Math.round(x2)+0.5,Math.round(y2)+0.5);ctx.stroke();ctx.restore();
+}
+function _cRect(ctx,x,y,w,h,fill,stroke='#334155',lw=2){
+ const rx=Math.round(x),ry=Math.round(y),rw=Math.round(w),rh=Math.round(h);
+ if(fill){ctx.fillStyle=fill;ctx.fillRect(rx,ry,rw,rh)}
+ if(stroke&&lw>0){
+  ctx.save();ctx.imageSmoothingEnabled=false;ctx.strokeStyle=stroke;ctx.lineWidth=lw;
+  ctx.strokeRect(rx+0.5,ry+0.5,rw,rh);ctx.restore();
+ }
+}
+function _cWrap(ctx,text,maxW){
+ const s=String(text??'');if(!s)return[''];
+ const lines=[];
+ for(const para of s.split(/\r?\n/)){
+  if(!para){lines.push('');continue}
+  const parts=para.split(/(\s+)/);let cur='';
+  for(const pt of parts){
+   if(!pt)continue;
+   if(ctx.measureText(cur+pt).width<=maxW){cur+=pt}
+   else{
+    if(cur.trim()){lines.push(cur.trim());cur=''}
+    const t=pt.trimStart();
+    if(ctx.measureText(t).width<=maxW){cur=t}
+    else{
+     let buf='';
+     for(const ch of Array.from(t)){
+      if(buf&&ctx.measureText(buf+ch).width>maxW){lines.push(buf);buf=ch}
+      else buf+=ch;
+     }
+     cur=buf;
+    }
+   }
+  }
+  if(cur)lines.push(cur.trim());
+ }
+ return lines.length?lines:[''];
+}
+function _cDrawTextBox(ctx,text,x,y,w,h,opts={}){
+ const {align='center',color='#111111',font='',pad=12,maxLines=0,lh=1.28,fs=26}=opts;
+ if(font)ctx.font=font;
+ ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='middle';
+ const lines=_cWrap(ctx,text,Math.max(20,w-pad*2));
+ const use=maxLines>0?lines.slice(0,maxLines):lines;
+ const step=fs*lh,totalH=use.length*step;
+ let cy=y+(h-totalH)/2+step/2;
+ const tx=align==='left'?x+pad:(align==='right'?x+w-pad:x+w/2);
+ for(const ln of use){ctx.fillText(ln,Math.round(tx),Math.round(cy));cy+=step}
+}
+function _cLoadImg(src){
+ return new Promise(res=>{
+  if(!src){res(null);return}
+  const im=new Image();im.crossOrigin='anonymous';
+  im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src;
+ });
+}
+function _cDrawImgFit(ctx,im,x,y,maxW,maxH){
+ if(!im||!im.width||!im.height)return;
+ const sc=Math.min(maxW/im.width,maxH/im.height);
+ const w=im.width*sc,h=im.height*sc;
+ ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+ ctx.drawImage(im,Math.round(x+(maxW-w)/2),Math.round(y+(maxH-h)/2),Math.round(w),Math.round(h));
+ ctx.restore();
+}
+function _cFooter(ctx,W,H,idx,total){
+ ctx.font=`400 26px ${_cBodyFont()}`;ctx.fillStyle='#64748b';ctx.textAlign='right';ctx.textBaseline='middle';
+ ctx.fillText(`${idx}/${total}`,W-96,H-48);
+}
+async function _cFontsReady(){try{await document.fonts.ready}catch(e){}}
+function _cOfficialHeader(ctx,W,margin,title,leftLines,subLine){
+ const bf=_cBodyFont(),mf=_cMuolFont();let y=margin;
+ ctx.fillStyle='#0f172a';ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.font=`400 36px ${mf}`;ctx.fillText('ព្រះរាជាណាចក្រកម្ពុជា',W/2,y+24);
+ y+=56;ctx.font=`700 30px ${bf}`;ctx.fillText('ជាតិ   សាសនា   ព្រះមហាក្សត្រ',W/2,y+20);
+ y+=44;_cLine(ctx,W/2-180,y,W/2+180,y,'#0f172a',3);
+ // Left org block
+ let ly=margin+28;ctx.textAlign='left';ctx.font=`700 28px ${bf}`;ctx.fillStyle='#1e293b';
+ for(const ln of leftLines){if(ln){ctx.fillText(ln,margin,ly);ly+=40}}
+ y=Math.max(y+38,ly+16);
+ if(title){ctx.textAlign='center';ctx.fillStyle='#0f172a';ctx.font=`400 40px ${mf}`;ctx.fillText(title,W/2,y+24);y+=64}
+ if(subLine){ctx.textAlign='center';ctx.fillStyle='#334155';ctx.font=`400 28px ${bf}`;ctx.fillText(subLine,W/2,y+16);y+=48}
+ return y+8;
+}
+async function _cDrawSignatures(ctx,W,y,margin,cols,dateLines){
+ const bf=_cBodyFont(),mf=_cMuolFont(),I=S.info;
+ ctx.textAlign='center';ctx.fillStyle='#111111';ctx.font=`400 26px ${bf}`;
+ for(const dl of (dateLines||[])){ctx.fillText(dl,W-margin-460,y+18);y+=40}
+ y+=18;
+ const cw=(W-margin*2)/cols.length;
+ const dirImg=await _cLoadImg((I.pos&&I.pos.dir&&I.pos.dir.src)||'');
+ const tchImg=await _cLoadImg((I.pos&&I.pos.tch&&I.pos.tch.src)||'');
+ for(let i=0;i<cols.length;i++){
+  const col=cols[i],cx=margin+cw*i+cw/2;
+  ctx.fillStyle='#111111';ctx.textAlign='center';
+  ctx.font=`400 27px ${bf}`;if(col.top)ctx.fillText(col.top,cx,y+18);
+  ctx.font=`400 28px ${mf}`;if(col.role)ctx.fillText(col.role,cx,y+62);
+  if(col.sig==='dir'&&dirImg)_cDrawImgFit(ctx,dirImg,cx-140,y+86,280,105);
+  if(col.sig==='tch'&&tchImg)_cDrawImgFit(ctx,tchImg,cx-140,y+86,280,105);
+  if(col.name){
+   ctx.fillStyle=col.red?'#dc2626':'#111111';
+   ctx.font=col.red?`400 29px ${mf}`:`700 29px ${bf}`;
+   ctx.fillText(col.name,cx,y+218);
+  }
+ }
+ return y+250;
+}
+
+/* --- 2.5 RESULTS: A4 LANDSCAPE 3508 x 2480 px --- */
+async function renderResultsCanvases(){
+ await _cFontsReady();
+ const p=P(),rw=rowsR(),I=S.info,bf=_cBodyFont(),mf=_cMuolFont();
+ const M=96,W=C_LAND_W,H=C_LAND_H,TW=W-M*2; // 3316px printable width
+ const weights=[5,20,6.2,6.2,6.2,6.2,6.2,8.5,6.2,6.2,6.2,6.2,6.2,6.2,6.5,6.2,24];
+ const wSum=weights.reduce((a,b)=>a+b,0);
+ const colW=weights.map(w=>w/wSum*TW);
+ const colX=[];let acc=M;for(const w of colW){colX.push(acc);acc+=w}
+ const hTop=['ល.រ','គោត្តនាម.នាម','ភេទ','អានខុស','រំលង','ថែម','ថយ','លើកដាក់សំឡេង','នាទី','ខុសសរុប','អានបាន','ខ្មែរសរុប','និទេស','វិនាទីសល់','គណិត','និទេស','ផ្សេងៗ'];
+ const hBot=['','','','','','','ក្រោយ','','','','','','','','វិទ្យា','',''];
+ const HDR_H=116,ROW_MIN=58,BOT_PAD=92;
+
+ const drawHdr=(ctx,y)=>{
+  for(let j=0;j<17;j++){
+   const x=colX[j],cw=colW[j];
+   if(hBot[j]){
+    _cRect(ctx,x,y,cw,HDR_H/2,'#e2e8f0','#334155',2);
+    _cRect(ctx,x,y+HDR_H/2,cw,HDR_H/2,'#e2e8f0','#334155',2);
+    _cDrawTextBox(ctx,hTop[j],x,y,cw,HDR_H/2,{font:`700 23px ${bf}`,fs:23,pad:4});
+    _cDrawTextBox(ctx,hBot[j],x,y+HDR_H/2,cw,HDR_H/2,{font:`700 23px ${bf}`,fs:23,pad:4});
+   }else{
+    _cRect(ctx,x,y,cw,HDR_H,'#e2e8f0','#334155',2);
+    _cDrawTextBox(ctx,hTop[j],x,y,cw,HDR_H,{font:`700 23px ${bf}`,fs:23,pad:6});
+   }
+  }
+  return y+HDR_H;
+ };
+
+ const pages=[];let cur=_cMake(true);pages.push(cur);
+ let y=_cOfficialHeader(cur.ctx,W,M,'បញ្ជីស្រង់ពិន្ទុសិស្សប្រឡងល្បឿនអំណាន ថ្នាក់ទី'+S.cls,['ក្រសួងអប់រំយុវជននិងកីឡា ស្រុក'+I.district,'កម្រង៖ '+I.group,'បឋមសិក្សា៖ '+I.school],p?p.title:'');
+ y=drawHdr(cur.ctx,y);
+
+ for(let i=0;i<rw.length;i++){
+  const r=rw[i];
+  const note=r[17]||'';
+  cur.ctx.font=`400 23px ${bf}`;
+  const noteLines=_cWrap(cur.ctx,note,Math.max(40,colW[16]-18));
+  const nameLines=_cWrap(cur.ctx,r[1]||'',Math.max(40,colW[1]-18));
+  const rh=Math.max(ROW_MIN,Math.max(noteLines.length,nameLines.length)*34+18);
+  if(y+rh>H-BOT_PAD){
+   cur=_cMake(true);pages.push(cur);y=M;y=drawHdr(cur.ctx,y);
+  }
+  const zebra=i%2===1?'#f8fafc':'#ffffff';
+  const vals=[r[0],r[1],r[2],r[3],r[4],r[5],r[6],r[7],r[8],r[9],r[10],r[11],r[12],r[13],r[14]==='x'?'មិនបានប្រឡង':r[14],r[15],note];
+  for(let j=0;j<17;j++){
+   let bg=zebra;
+   if(j===12&&vals[j]&&GC[vals[j]])bg=GC[vals[j]];
+   if(j===15&&vals[j]&&GC[vals[j]])bg=GC[vals[j]];
+   _cRect(cur.ctx,colX[j],y,colW[j],rh,bg,'#334155',2);
+   const bold=(j===12||j===15);
+   const col=j===16&&r[19]==='nr'?'#b91c1c':(j===16&&r[19]==='abs'?'#b45309':'#111111');
+   _cDrawTextBox(cur.ctx,vals[j],colX[j],y,colW[j],rh,{
+    align:(j===1||j===16)?'left':'center',
+    font:`${bold?'700':'400'} ${j===16?21:24}px ${bf}`,fs:j===16?21:24,color:col,pad:9
+   });
+  }
+  y+=rh;
+ }
+
+ // Summary table + signatures
+ const NEED_TAIL=560;
+ if(y+NEED_TAIL>H-BOT_PAD){cur=_cMake(true);pages.push(cur);y=M+20}else y+=28;
+ const sumRows=sumAoa();
+ const sCols=['និទេស','A','B','C','D','E','F','សរុប','មិនចេះអាន','អវត្តមាន'];
+ const sgC={A:0,B:0,C:0,D:0,E:0,F:0},sgF={A:0,B:0,C:0,D:0,E:0,F:0};
+ let nrT=0,nrF=0,abT=0,abF=0;
+ rw.forEach((r,i)=>{const f=S.students[i].sex==='ស្រី';if(r[19]==='abs'){abT++;if(f)abF++}else if(r[19]==='nr'){nrT++;if(f)nrF++}else if(r[12]&&sgC[r[12]]!==undefined){sgC[r[12]]++;if(f)sgF[r[12]]++}});
+ const totG=Object.values(sgC).reduce((a,b)=>a+b,0),totGF=Object.values(sgF).reduce((a,b)=>a+b,0);
+ const sData=[
+  ['សរុប',sgC.A,sgC.B,sgC.C,sgC.D,sgC.E,sgC.F,totG,nrT,abT],
+  ['ស្រី',sgF.A,sgF.B,sgF.C,sgF.D,sgF.E,sgF.F,totGF,nrF,abF]
+ ];
+ const sw=150,slw=220,stW=slw+sw*9,sx=W/2-stW/2;
+ cur.ctx.font=`400 30px ${mf}`;cur.ctx.fillStyle='#0f172a';cur.ctx.textAlign='center';
+ cur.ctx.fillText('តារាងសង្ខេបនិទេស',W/2,y+18);y+=48;
+ let sxCur=sx;
+ for(let j=0;j<10;j++){
+  const cw=j===0?slw:sw,bg=(j>=1&&j<=6&&GC[sCols[j]])?GC[sCols[j]]:'#e2e8f0';
+  _cRect(cur.ctx,sxCur,y,cw,50,bg,'#334155',2);
+  _cDrawTextBox(cur.ctx,sCols[j],sxCur,y,cw,50,{font:`700 24px ${bf}`,fs:24});
+  sxCur+=cw;
+ }
+ y+=50;
+ for(const dr of sData){
+  sxCur=sx;
+  for(let j=0;j<10;j++){
+   const cw=j===0?slw:sw;
+   _cRect(cur.ctx,sxCur,y,cw,48,j===0?'#eef2ff':'#ffffff','#334155',2);
+   _cDrawTextBox(cur.ctx,dr[j],sxCur,y,cw,48,{font:`${j===0||j===7?'700':'400'} 24px ${bf}`,fs:24});
+   sxCur+=cw;
+  }
+  y+=48;
+ }
+ y+=26;
+ await _cDrawSignatures(cur.ctx,W,y,M,[
+  {top:'បានឃើញ និងឯកភាព',role:I.dirTitle||'នាយកសាលា',name:I.director||'',sig:'dir',red:I.dnRed!==false},
+  {top:'បានពិនិត្យភាពត្រឹមត្រូវ',role:'ប្រធាន/អនុប្រធាន គណៈកម្មការ',name:'',sig:''},
+  {top:'គ្រូបន្ទុកថ្នាក់',role:'',name:I.teacher||'',sig:'tch',red:false}
+ ],sigDateLines());
+ pages.forEach((o,i)=>_cFooter(o.ctx,W,H,i+1,pages.length));
+ return pages.map(o=>o.cv);
+}
+
+/* --- 2.6 ATTENDANCE: A4 PORTRAIT 2480 x 3508 px --- */
+async function renderAttCanvases(){
+ await _cFontsReady();
+ const I=S.info,m=att().m,bf=_cBodyFont();
+ const M=110,W=C_PORT_W,H=C_PORT_H,TW=W-M*2;
+ const colW=ACW.map(w=>w/100*TW),colX=[];let acc=M;for(const w of colW){colX.push(acc);acc+=w}
+ const HDR_H=78,ROW_H=76,BOT_PAD=100;
+ const drawHdr=(ctx,y)=>{
+  for(let j=0;j<5;j++){
+   _cRect(ctx,colX[j],y,colW[j],HDR_H,'#e2e8f0','#334155',2);
+   _cDrawTextBox(ctx,ACOL[j],colX[j],y,colW[j],HDR_H,{font:`700 28px ${bf}`,fs:28});
+  }
+  return y+HDR_H;
+ };
+ const pages=[];let cur=_cMake(false);pages.push(cur);
+ let y=_cOfficialHeader(cur.ctx,W,M,'បញ្ជីអវត្តមានសិស្សពេលប្រឡង ថ្នាក់ទី'+S.cls,['ក្រសួងអប់រំយុវជននិងកីឡា ស្រុក'+I.district,'បឋមសិក្សា៖ '+I.school],dKh(adate)+(att().name?' • '+att().name:''));
+ cur.ctx.font=`700 27px ${bf}`;cur.ctx.fillStyle='#334155';cur.ctx.textAlign='center';cur.ctx.fillText(cntTxt(),W/2,y+10);y+=44;
+ y=drawHdr(cur.ctx,y);
+ for(let i=0;i<S.students.length;i++){
+  const s=S.students[i],v=m[s.id]||{},ab=v.s=='a'||v.s=='l';
+  if(y+ROW_H>H-BOT_PAD){cur=_cMake(false);pages.push(cur);y=M;y=drawHdr(cur.ctx,y)}
+  const bg=i%2===1?'#f8fafc':'#ffffff';
+  for(let j=0;j<5;j++)_cRect(cur.ctx,colX[j],y,colW[j],ROW_H,bg,'#334155',2);
+  _cDrawTextBox(cur.ctx,i+1,colX[0],y,colW[0],ROW_H,{font:`400 26px ${bf}`,fs:26});
+  _cDrawTextBox(cur.ctx,s.name,colX[1],y,colW[1],ROW_H,{align:'left',font:`400 26px ${bf}`,fs:26,pad:16});
+  _cDrawTextBox(cur.ctx,s.sex=='ស្រី'?'ស':'ប',colX[2],y,colW[2],ROW_H,{font:`400 26px ${bf}`,fs:26});
+  if(ab)_cDrawTextBox(cur.ctx,'អវត្តមាន',colX[3],y,colW[3],ROW_H,{font:`700 26px ${bf}`,fs:26,color:'#b45309'});
+  else if(v.sig){const im=await _cLoadImg(v.sig);_cDrawImgFit(cur.ctx,im,colX[3]+12,y+6,colW[3]-24,ROW_H-12)}
+  _cDrawTextBox(cur.ctx,v.n||'',colX[4],y,colW[4],ROW_H,{align:'left',font:`400 24px ${bf}`,fs:24,pad:14});
+  y+=ROW_H;
+ }
+ if(y+380>H-BOT_PAD){cur=_cMake(false);pages.push(cur);y=M+40}else y+=36;
+ await _cDrawSignatures(cur.ctx,W,y,M,[
+  {top:'បានឃើញ និងឯកភាព',role:I.dirTitle||'នាយកសាលា',name:I.director||'',sig:'dir',red:I.dnRed!==false},
+  {top:'គ្រូបន្ទុកថ្នាក់',role:'',name:I.teacher||'',sig:'tch',red:false}
+ ],sigDateLines());
+ pages.forEach((o,i)=>_cFooter(o.ctx,W,H,i+1,pages.length));
+ return pages.map(o=>o.cv);
+}
+
+/* --- 2.1 PASSAGE: A4 PORTRAIT 2480 x 3508 px --- */
+async function renderPassageCanvases(p,n){
+ await _cFontsReady();
+ const [a,b]=range(p),I=S.info,bf=_cBodyFont(),mf=_cMuolFont();
+ const M=130,W=C_PORT_W,H=C_PORT_H,TW=W-M*2,BOT_PAD=120;
+ const pages=[];let cur=_cMake(false);pages.push(cur);
+ let y=_cOfficialHeader(cur.ctx,W,M,'សន្លឹកអត្ថបទប្រឡងល្បឿនអំណាន ថ្នាក់ទី'+S.cls,['ក្រសួងអប់រំយុវជននិងកីឡា ស្រុក'+I.district,'បឋមសិក្សា៖ '+I.school],'');
+ cur.ctx.font=`700 44px ${bf}`;cur.ctx.fillStyle='#0f172a';cur.ctx.textAlign='center';cur.ctx.fillText(p.title||'',W/2,y+12);y+=62;
+ let cum=0;const pList=paras(p).slice(a-1,b);
+ const pCounts=pList.map(x=>{const cnt=toks(x).filter(t=>t[1]).length;cum+=cnt;return cnt});
+ cur.ctx.font=`400 28px ${bf}`;cur.ctx.fillStyle='#475569';
+ cur.ctx.fillText(`កថាខណ្ឌទី${kd(a)}-${kd(b)} • ចំនួនពាក្យសរុប ${kd(cum)} ពាក្យ • ពេលប្រឡង ${mins(p)}${n?' • ស្លាករាប់រាល់ '+kd(n)+' ពាក្យ':''}`,W/2,y+6);y+=34;
+ _cLine(cur.ctx,M,y,W-M,y,'#94a3b8',2);y+=36;
+ let run=0;
+ pList.forEach((x,k)=>{
+  const txt=toks(x).map(t=>{if(!t[1])return t[0];run++;return t[0]+(n&&run%n===0?` [${kd(run)}]`:'')}).join('');
+  cur.ctx.font=`400 40px ${bf}`;
+  const lines=_cWrap(cur.ctx,`[${kd(a+k)}] `+txt,TW);
+  for(const ln of lines){
+   if(y+74>H-BOT_PAD){cur=_cMake(false);pages.push(cur);y=M}
+   cur.ctx.font=`400 40px ${bf}`;cur.ctx.fillStyle='#111111';cur.ctx.textAlign='left';
+   cur.ctx.fillText(ln,M,y+30);y+=74;
+  }
+  cur.ctx.font=`400 24px ${bf}`;cur.ctx.fillStyle='#64748b';cur.ctx.textAlign='right';
+  cur.ctx.fillText(`កថាខណ្ឌទី${kd(a+k)}៖ ${kd(pCounts[k])} ពាក្យ`,W-M,y+12);y+=52;
+ });
+ pages.forEach((o,i)=>_cFooter(o.ctx,W,H,i+1,pages.length));
+ return pages.map(o=>o.cv);
+}
+
+/* --- 2.7 PARENT LETTER: A4 PORTRAIT 2480 x 3508 px --- */
+async function renderLetterCanvases(s,p){
+ await _cFontsReady();
+ const I=S.info,c=calc(p,s),ix=S.students.indexOf(s)+1,std=STD[level()],mv=S.mt[p.id+'|'+s.id],r=S.res[s.id+'|'+p.id],nr=r&&r.nr;
+ const ev=evalNote(p,s),evt=ev?((ev.t?ev.t+' • ':'')+ev.m):'',mt=mv==='x'?'មិនបានប្រឡង':(mv===undefined||mv==='')?'—':`${mv} / ${S.mx} (និទេស ${mgr(mv)})`;
+ const bf=_cBodyFont(),M=130,W=C_PORT_W,H=C_PORT_H,TW=W-M*2,BOT_PAD=120;
+ const cur=_cMake(false),ctx=cur.ctx;
+ let y=_cOfficialHeader(ctx,W,M,'លិខិតជូនមាតាបិតា / អាណាព្យាបាលសិស្ស',['ក្រសួងអប់រំយុវជននិងកីឡា ស្រុក'+I.district,'បឋមសិក្សា៖ '+I.school],'');
+ ctx.font=`400 28px ${bf}`;ctx.fillStyle='#334155';ctx.textAlign='right';
+ ctx.fillText(`${I.place||I.school||''} ${dKh(S.lt.date||todayISO())}`,W-M,y);y+=52;
+ const intro=`គោរពជូន លោក/លោកស្រី មាតាបិតា ឬអាណាព្យាបាលរបស់សិស្ស ${s.name} (ល.រ ${kd(ix)} • ភេទ ${s.sex=='ស្រី'?'ស្រី':'ប្រុស'}) ថ្នាក់ទី${S.cls}។ ក្រោយពីបានរៀបចំការប្រឡងល្បឿនអំណាន «${p.xname||''}» (អត្ថបទ៖ ${p.base||''}) គ្រូសូមជម្រាបជូនលទ្ធផលរបស់កូនលោក/លោកស្រី ដូចខាងក្រោម៖`;
+ ctx.font=`400 34px ${bf}`;ctx.fillStyle='#111111';ctx.textAlign='left';
+ for(const ln of _cWrap(ctx,intro,TW)){ctx.fillText(ln,M,y+22);y+=62}
+ y+=24;
+ if(nr){
+  _cRect(ctx,M,y,TW,76,'#fef2f2','#dc2626',3);
+  _cDrawTextBox(ctx,'🚫 កូនរបស់លោក/លោកស្រី មិនទាន់អាចអានអត្ថបទបានក្នុងការប្រឡងនេះទេ។',M,y,TW,76,{font:`700 31px ${bf}`,fs:31,color:'#b91c1c'});
+  y+=100;
+ }
+ if(c&&c.any){
+  const rows=[
+   ['ចំនួនពាក្យអានបាន (១ នាទី)',`${kd(c.read)} ពាក្យ • ស្តង់ដារថ្នាក់ទី${kd(level())}៖ ${kd(std[0])}-${kd(std[1])} ពាក្យ`],
+   ['និទេសការអាន',c.g],
+   ['អានខុស / រំលង / ថែម / ថយក្រោយ',`${kd(c.c['ខុស'])} / ${kd(c.c['រំលង'])} / ${kd(c.c['ថែម'])} / ${kd(c.c['ថយក្រោយ'])}`],
+   ['លើកដាក់សំឡេង',c.voice||'—'],
+   ['គណិតវិទ្យា',mt]
+  ];
+  if(evt)rows.push(['ការវាយតម្លៃការរីកចម្រើន',evt]);
+  const lw=TW*0.43,rw=TW-lw;
+  for(const [k,v] of rows){
+   ctx.font=`400 30px ${bf}`;
+   const vl=_cWrap(ctx,v,rw-40),rh=Math.max(76,vl.length*44+28);
+   _cRect(ctx,M,y,lw,rh,'#f8fafc','#334155',2);
+   _cRect(ctx,M+lw,y,rw,rh,(k==='និទេសការអាន'&&GC[v])?GC[v]:'#ffffff','#334155',2);
+   _cDrawTextBox(ctx,k,M,y,lw,rh,{align:'left',font:`700 29px ${bf}`,fs:29,pad:20});
+   _cDrawTextBox(ctx,v,M+lw,y,rw,rh,{align:'left',font:`${k==='និទេសការអាន'?'700':'400'} 30px ${bf}`,fs:30,pad:20});
+   y+=rh;
+  }
+ }else if(r&&r.abs){
+  _cRect(ctx,M,y,TW,80,'#fffbeb','#d97706',3);
+  _cDrawTextBox(ctx,'កូនរបស់លោក/លោកស្រី អវត្តមានក្នុងការប្រឡងនេះ។',M,y,TW,80,{font:`700 31px ${bf}`,fs:31,color:'#b45309'});
+  y+=104;
+ }else{
+  ctx.font=`400 30px ${bf}`;ctx.fillStyle='#64748b';ctx.fillText('(មិនទាន់មានលទ្ធផលអានសម្រាប់ការប្រឡងនេះ)',M,y+24);y+=70;
+ }
+ y+=44;
+ const reqs=String(S.lt.req||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
+ if(reqs.length){
+  ctx.font=`700 33px ${bf}`;ctx.fillStyle='#0f172a';ctx.textAlign='left';ctx.fillText('សំណូមពរពីគ្រូ៖',M,y+18);y+=56;
+  ctx.font=`400 31px ${bf}`;ctx.fillStyle='#111111';
+  reqs.forEach((rq,idx)=>{
+   for(const ln of _cWrap(ctx,`${kd(idx+1)}. ${rq}`,TW-28)){ctx.fillText(ln,M+28,y+18);y+=56}
+  });
+  y+=26;
+ }
+ ctx.font=`400 33px ${bf}`;ctx.fillStyle='#111111';ctx.textAlign='left';
+ for(const ln of _cWrap(ctx,'គ្រូសូមអរគុណចំពោះកិច្ចសហការពីលោក/លោកស្រី ដើម្បីជួយឱ្យកូនមានការរីកចម្រើនក្នុងការអាន។',TW)){ctx.fillText(ln,M,y+18);y+=58}
+ y=Math.min(Math.max(y+40,H-540),H-420);
+ await _cDrawSignatures(ctx,W,y,M,[
+  {top:'មាតាបិតា/អាណាព្យាបាល',role:'(ចុះហត្ថលេខា)',name:'',sig:''},
+  {top:'គ្រូបន្ទុកថ្នាក់',role:'',name:I.teacher||'',sig:'tch',red:false}
+ ],[]);
+ _cFooter(ctx,W,H,1,1);
+ return [cur.cv];
+}
+
+/* --- 2.7 READING WORKSHEET: A4 PORTRAIT 2480 x 3508 px --- */
+async function renderWorksheetCanvases(s,p){
+ await _cFontsReady();
+ const c=calc(p,s)||{c:{'ខុស':0,'រំលង':0,'ថែម':0,'ថយក្រោយ':0},tot:0,read:0,g:''};
+ const r=S.res[s.id+'|'+p.id]||{m:{},end:null},nr=!!r.nr,rm=nr?{m:{},end:null}:r;
+ const bf=_cBodyFont(),mf=_cMuolFont(),M=120,W=C_PORT_W,H=C_PORT_H,TW=W-M*2,BOT_PAD=110;
+ const MCOL={'ខុស':['#fee2e2','#dc2626'],'រំលង':['#fef3c7','#d97706'],'ថែម':['#dbeafe','#2563eb'],'ថយក្រោយ':['#ede9fe','#7c3aed']};
+ const pages=[];let cur=_cMake(false);pages.push(cur);let ctx=cur.ctx,y=M;
+ ctx.textAlign='center';ctx.fillStyle='#0f172a';ctx.font=`400 42px ${mf}`;ctx.fillText('សន្លឹកលទ្ធផលនៃការអាន',W/2,y+24);y+=76;
+ ctx.font=`700 30px ${bf}`;ctx.fillStyle='#334155';ctx.fillText(`${s.name} • ថ្នាក់ទី${S.cls} • ${p.xname||''} — ${p.base||''}`,W/2,y+16);y+=56;
+ const boxes=[['ខុស',kd(c.c['ខុស'])],['រំលង',kd(c.c['រំលង'])],['ថែម',kd(c.c['ថែម'])],['ថយក្រោយ',kd(c.c['ថយក្រោយ'])],['ខុសសរុប',kd(c.tot)],['អានបាន',kd(c.read)],['និទេស',c.g||'—']];
+ const bw=TW/7;
+ boxes.forEach(([k,v],j)=>{
+  const bg=(j===6&&GC[v])?GC[v]:'#f8fafc';
+  _cRect(ctx,M+j*bw,y,bw,102,bg,'#334155',2);
+  _cDrawTextBox(ctx,k,M+j*bw,y+8,bw,38,{font:`700 24px ${bf}`,fs:24,color:'#475569'});
+  _cDrawTextBox(ctx,v,M+j*bw,y+46,bw,48,{font:`700 34px ${bf}`,fs:34,color:'#0f172a'});
+ });
+ y+=128;
+ ctx.font=`400 25px ${bf}`;ctx.textAlign='left';ctx.fillStyle='#334155';
+ ctx.fillText('ចំណាំ៖  [ក្រហម] អានខុស  •  [លឿង] រំលង  •  [ខៀវ] ថែម  •  [ស្វាយ] ថយក្រោយ  •  [បន្ទាត់ក្រោម] ចប់នាទី',M,y+12);y+=56;
+ if(nr){
+  _cRect(ctx,M,y,TW,76,'#fef2f2','#dc2626',3);
+  _cDrawTextBox(ctx,'🚫 សិស្សមិនបានអានអត្ថបទនេះ',M,y,TW,76,{font:`700 32px ${bf}`,fs:32,color:'#b91c1c'});
+  y+=106;
+ }
+ const [a,b]=range(p);let wi=0;const FS=40,LH=92;
+ for(const [k,para] of paras(p).slice(a-1,b).entries()){
+  const pToks=toks(para);
+  let x=M;const label=`[${kd(a+k)}] `;
+  ctx.font=`700 ${FS-4}px ${bf}`;ctx.fillStyle='#4f46e5';ctx.textAlign='left';
+  if(y+LH>H-BOT_PAD){cur=_cMake(false);pages.push(cur);ctx=cur.ctx;y=M}
+  ctx.fillText(label,x,y+LH/2);x+=ctx.measureText(label).width+8;
+  for(const t of pToks){
+   const txt=t[0],isW=t[1];
+   const m=isW?(rm.m&&rm.m[wi]):null,isEnd=isW&&(rm.end===wi),past=isW&&(rm.end!=null&&wi>rm.end);
+   if(isW)wi++;
+   ctx.font=`${m?'700':'400'} ${FS}px ${bf}`;
+   const tw=ctx.measureText(txt).width;
+   if(x+tw>W-M&&x>M+40){x=M;y+=LH;if(y+LH>H-BOT_PAD){cur=_cMake(false);pages.push(cur);ctx=cur.ctx;y=M}}
+   if(m&&MCOL[m]){
+    _cRect(ctx,x-4,y+14,tw+8,LH-32,MCOL[m][0],MCOL[m][1],2);
+    ctx.font=`700 18px ${bf}`;ctx.fillStyle=MCOL[m][1];ctx.textAlign='center';ctx.fillText(m,x+tw/2,y+6);
+   }
+   ctx.font=`${m?'700':'400'} ${FS}px ${bf}`;ctx.textAlign='left';
+   ctx.fillStyle=past?'#94a3b8':'#111111';
+   ctx.fillText(txt,x,y+LH/2);
+   if(isEnd){_cLine(ctx,x-2,y+LH-14,x+tw+2,y+LH-14,'#4f46e5',6)}
+   x+=tw;
+  }
+  y+=LH+24;
+ }
+ pages.forEach((o,i)=>_cFooter(o.ctx,W,H,i+1,pages.length));
+ return pages.map(o=>o.cv);
+}
+
+/* --- SHARE STUDENT RESULT CARD: A4 PORTRAIT 2480 x 3508 px --- */
+async function renderShareStudentCanvas(d){
+ await _cFontsReady();
+ const r=d.rw||[],gr=r[12]||'',isNr=(r[17]===true||r[18]==='nr');
+ const pr=isNr?_PRAISE.F:(_PRAISE[gr]||{t:'📝 ការវាយតម្លៃការអាន',lbl:'លិខិតលើកទឹកចិត្ត',m:'សូមលើកទឹកចិត្តកូនឱ្យបន្តការអានជារៀងរាល់ថ្ងៃ។',bg:'#f8fafc',bd:'#64748b'});
+ const bf=_cBodyFont(),mf=_cMuolFont(),M=120,W=C_PORT_W,H=C_PORT_H,TW=W-M*2;
+ const cur=_cMake(false),ctx=cur.ctx;let y=M;
+ const exText=String(d.ex||'').replace(/\s*—\s*undefined$/,'');
+ ctx.textAlign='center';ctx.fillStyle='#0f172a';ctx.font=`400 44px ${mf}`;ctx.fillText('សន្លឹកលទ្ធផលសិស្សប្រឡងល្បឿនអំណាន',W/2,y+24);y+=76;
+ ctx.font=`400 28px ${bf}`;ctx.fillStyle='#475569';ctx.fillText(`បឋមសិក្សា៖ ${d.sc||''} • ថ្នាក់ទី${d.cl||''}${exText?' • '+exText:''}`,W/2,y+14);y+=56;
+ // Identity Card
+ _cRect(ctx,M,y,TW,160,'#f8fafc','#cbd5e1',3);
+ ctx.textAlign='left';ctx.fillStyle='#0f172a';ctx.font=`700 46px ${bf}`;ctx.fillText(`${d.nm||''} (${d.sx||''})`,M+40,y+58);
+ ctx.fillStyle='#475569';ctx.font=`400 28px ${bf}`;ctx.fillText(`លេខរៀងទី ${r[0]??''} • ${d.dt||''}`,M+40,y+114);
+ const badgeW=300;
+ _cRect(ctx,W-M-badgeW-36,y+38,badgeW,84,GC[r[12]]||'#e2e8f0','#334155',2);
+ _cDrawTextBox(ctx,`អំណាន៖ ${r[12]||'—'}`,W-M-badgeW-36,y+38,badgeW,84,{font:`700 34px ${bf}`,fs:34});
+ if(r[15]){
+  _cRect(ctx,W-M-badgeW*2-56,y+38,badgeW,84,GC[r[15]]||'#e2e8f0','#334155',2);
+  _cDrawTextBox(ctx,`គណិត៖ ${r[15]}`,W-M-badgeW*2-56,y+38,badgeW,84,{font:`700 34px ${bf}`,fs:34});
+ }
+ y+=196;
+ // 7-col score table
+ const sh=['អានខុស','រំលង','ថែម','ថយក្រោយ','ខុសសរុប','អានបាន','ខ្មែរសរុប'];
+ const sv=[r[3],r[4],r[5],r[6],r[9],r[10],r[11]];
+ const cw=TW/7;
+ for(let j=0;j<7;j++){
+  _cRect(ctx,M+j*cw,y,cw,68,'#e2e8f0','#334155',2);
+  _cDrawTextBox(ctx,sh[j],M+j*cw,y,cw,68,{font:`700 27px ${bf}`,fs:27});
+  _cRect(ctx,M+j*cw,y+68,cw,76,'#ffffff','#334155',2);
+  _cDrawTextBox(ctx,sv[j]??'',M+j*cw,y+68,cw,76,{font:`${j>=4?'700':'400'} 34px ${bf}`,fs:34});
+ }
+ y+=176;
+ // Info strip
+ const iBoxW=(TW-40)/3;
+ const infos=[`លើកដាក់សំឡេង៖ ${r[7]||'ល្អ'}`,`នាទី៖ ${r[8]||''} • សល់៖ ${r[13]===''?'០':r[13]} វិ.`,`គណិតវិទ្យា៖ ${r[14]==='x'?'មិនបានប្រឡង':(r[14]===''?'—':r[14])}`];
+ infos.forEach((tx,j)=>{
+  _cRect(ctx,M+j*(iBoxW+20),y,iBoxW,78,'#ffffff','#cbd5e1',2);
+  _cDrawTextBox(ctx,tx,M+j*(iBoxW+20),y,iBoxW,78,{font:`700 26px ${bf}`,fs:26});
+ });
+ y+=110;
+ if(r[16]){
+  _cRect(ctx,M,y,TW,88,'#eef2ff','#818cf8',2);
+  _cDrawTextBox(ctx,`មតិយោបល់គ្រូ៖ ${r[16]}`,M,y,TW,88,{align:'left',font:`700 29px ${bf}`,fs:29,pad:28});
+  y+=120;
+ }
+ // Certificate box (A-F)
+ const cleanMsg=String(pr.m||'').replace(/\*\*/g,'');
+ ctx.font=`400 32px ${bf}`;
+ const mLines=_cWrap(ctx,cleanMsg,TW-120);
+ const reqs=String(d.rq||'').split('\n').map(x=>x.trim()).filter(Boolean);
+ const certH=340+mLines.length*56+(reqs.length?100+reqs.length*50:0)+110;
+ _cRect(ctx,M,y,TW,certH,pr.bg||'#f8fafc',pr.bd||'#10b981',6);
+ let cy=y+68;
+ ctx.textAlign='center';ctx.fillStyle='#0f172a';ctx.font=`400 48px ${mf}`;ctx.fillText(pr.lbl,W/2,cy);cy+=54;
+ ctx.fillStyle='#475569';ctx.font=`400 28px ${bf}`;ctx.fillText(`បឋមសិក្សា៖ ${d.sc||''} • ថ្នាក់ទី${d.cl||''}`,W/2,cy);cy+=68;
+ ctx.fillStyle='#0f172a';ctx.font=`400 36px ${mf}`;ctx.fillText(pr.t,W/2,cy);cy+=66;
+ ctx.fillStyle='#111111';ctx.font=`400 34px ${bf}`;ctx.fillText(`សូមប្រគល់ជូនសិស្សឈ្មោះ  ${d.nm||''}  (${d.sx||''})`,W/2,cy);cy+=66;
+ ctx.textAlign='left';ctx.font=`400 32px ${bf}`;ctx.fillStyle='#1e293b';
+ for(const ln of mLines){ctx.fillText(ln,M+60,cy);cy+=56}
+ if(reqs.length){
+  cy+=16;_cLine(ctx,M+60,cy,W-M-60,cy,pr.bd||'#94a3b8',2);cy+=42;
+  ctx.font=`700 28px ${bf}`;ctx.fillStyle='#0f172a';ctx.fillText('សំណូមពរពីគ្រូ៖',M+60,cy);cy+=46;
+  ctx.font=`400 27px ${bf}`;ctx.fillStyle='#1e293b';
+  for(const rq of reqs){ctx.fillText('• '+rq,M+72,cy);cy+=48}
+ }
+ cy=y+certH-54;
+ ctx.fillStyle='#334155';ctx.font=`400 28px ${bf}`;ctx.textAlign='left';ctx.fillText(`ថ្ងៃខែ៖ ${d.dt||''}`,M+60,cy);
+ ctx.textAlign='right';ctx.fillText(`គ្រូបន្ទុកថ្នាក់៖ ${d.tc||''}`,W-M-60,cy);
+ // Footer line
+ _cLine(ctx,M,H-130,W-M,H-130,'#cbd5e1',2);
+ ctx.font=`400 28px ${bf}`;ctx.fillStyle='#475569';
+ ctx.textAlign='left';ctx.fillText(`គ្រូបន្ទុកថ្នាក់៖ ${d.tc||''}`,M,H-82);
+ ctx.textAlign='right';ctx.fillText(`សាលាបឋមសិក្សា៖ ${d.sc||''}`,W-M,H-82);
+ return cur.cv;
+}
+
+async function ensureJsPdf(){
+ if(!window.jspdf)await _loadJs(['https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js','https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js']);
+ if(!window.jspdf)throw new Error('jsPDF library unavailable');
+}
+async function savePdf(){
+ try{
+  await ensureJsPdf();
+  const {jsPDF}=window.jspdf;
+  const L=!!EX.land;
+  const pdfWmm=L?297:210,pdfHmm=L?210:297;
+  const dpiW=L?2339:1654,dpiH=L?1654:2339;
+  const doc=new jsPDF({orientation:L?'l':'p',unit:'mm',format:'a4',compress:true});
+  const canvases=EX.rawCanvases||EX.c||[];
+  if(!canvases.length){showMsg('មិនមានទំព័រសម្រាប់បង្កើត PDF ទេ');return}
+  const tmp=document.createElement('canvas');tmp.width=dpiW;tmp.height=dpiH;
+  const tctx=tmp.getContext('2d');
+  for(let i=0;i<canvases.length;i++){
+   if(i>0)doc.addPage('a4',L?'l':'p');
+   // Solid white background before drawing so JPEG never turns black
+   tctx.fillStyle='#FFFFFF';
+   tctx.fillRect(0,0,dpiW,dpiH);
+   tctx.imageSmoothingEnabled=true;
+   tctx.imageSmoothingQuality='high';
+   tctx.drawImage(canvases[i],0,0,dpiW,dpiH);
+   const imgData=tmp.toDataURL('image/jpeg',0.88);
+   doc.addImage(imgData,'JPEG',0,0,pdfWmm,pdfHmm,undefined,'FAST');
+  }
+  dl(EX.name+'.pdf',doc.output('blob'));
+  showMsg('✓ បានទាញយក PDF (200 DPI ទំហំតូច ច្បាស់ល្អ)');
+ }catch(e){
+  console.error(e);
+  showMsg('❌ មិនអាចបង្កើត PDF បានទេ (ត្រូវការអ៊ីនធឺណិតដើម្បីផ្ទុក jsPDF)');
+ }
+}
+function expPanel(h,c,land){
+ const resLabel=`${c[0].width}×${c[0].height}px (300 DPI Lossless PNG)`;
+ const btnLbl=c.length>1?`⬇ ទាញយក PNG (${c.length} ទំព័រ HD ច្បាស់)`:'⬇ ទាញយក PNG (HD ច្បាស់)';
+ h.innerHTML=`<div class="card" style="margin-top:12px;border:2px solid var(--ac)"><div class="row"><b>📦 លទ្ធផលនៃការទាញយក</b><span class="mu">${c.length} ទំព័រ • ${resLabel}</span></div><div class="row"><button class="b" id="exPdf">⬇ PDF (១ ឃ្លីក • 200 DPI)</button><button class="g" id="exPng">${btnLbl}</button></div><div class="row" style="align-items:flex-start">${c.map(x=>`<img alt="" style="max-width:100%;width:${land?340:230}px;border:1px solid var(--bd);border-radius:6px" src="${x.toDataURL('image/png',1.0)}">`).join('')}</div></div>`;
+ h.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+async function runCanvasExport(fn,land,name){
+ const h=$('#exp');h.innerHTML='<p class="mu">⏳ កំពុងគូររូបភាព Ultra-HD 300 DPI...</p>';
+ try{await new Promise(r=>setTimeout(r,20));const c=await fn();EX={c,land,name};expPanel(h,c,land)}
+ catch(e){console.error(e);h.innerHTML=`<p class="mu">❌ កំហុសបង្កើតរូបភាព: ${esc(e&&e.message||e)}</p>`}
+}
+function expPassage(n){const p=PP();if(!p||!p.text.trim()){showMsg('សូមបញ្ចូលអត្ថបទជាមុនសិន');return}runCanvasExport(()=>renderPassageCanvases(p,n),false,'អត្ថបទប្រឡង-'+(p.title||'passage'))}
+function expResults(){runCanvasExport(()=>renderResultsCanvases(),true,'បញ្ជីពិន្ទុអាន')}
+async function savePng(){
+ if(EX.pngs){
+  if(EX.pngs.length===1){dl(EX.pngs[0].name,EX.pngs[0].blob);return}
+  if(!window.JSZip){EX.pngs.forEach((q,i)=>setTimeout(()=>dl(q.name,q.blob),i*250));return}
+  const z=new JSZip();EX.pngs.forEach(q=>z.file(q.name,q.blob));dl(EX.name+'.zip',await z.generateAsync({type:'blob'}));return;
+ }
+ const c=EX.c;if(!c||!c.length)return;
+ if(c.length===1){c[0].toBlob(b=>dl(EX.name+'.png',b),'image/png');return}
+ // Multi-page: NEVER shrink or risk giant canvas; package exact 300 DPI lossless PNGs in ZIP (or download individually if offline)
+ if(window.JSZip){
+  const z=new JSZip();
+  for(let i=0;i<c.length;i++){
+   const blob=await new Promise(r=>c[i].toBlob(r,'image/png'));
+   z.file(`${EX.name}-ទំព័រ-${i+1}.png`,blob);
+  }
+  dl(EX.name+'-PNG-300DPI.zip',await z.generateAsync({type:'blob'}));
+ }else{
+  for(let i=0;i<c.length;i++){
+   c[i].toBlob(b=>dl(`${EX.name}-ទំព័រ-${i+1}.png`,b),'image/png');
+   await new Promise(r=>setTimeout(r,220));
+  }
+ }
+}
 /* attendance */
 const MK=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'],WK=['អាទិត្យ','ច័ន្ទ','អង្គារ','ពុធ','ព្រហស្បតិ៍','សុក្រ','សៅរ៍'];
 const KM_AN=['ជូត','ឆ្លូវ','ខាល','ថោះ','រោង','ម្សាញ់','មមី','មមែ','វក','រកា','ច','កុរ'],KM_SK=['សំរឹទ្ធិស័ក','ឯកស័ក','ទោស័ក','ត្រីស័ក','ចត្វាស័ក','បញ្ចស័ក','ឆស័ក','សប្តស័ក','អដ្ឋស័ក','នព្វស័ក'];
@@ -359,9 +1032,9 @@ function attRow(s,i,inp){const v=att().m[s.id]||{},ab=v.s=='a'||v.s=='l';
 const acg=()=>'<colgroup>'+ACW.map(w=>`<col style="width:${w}%">`).join('')+'</colgroup>',athead=()=>`<thead><tr>${ACOL.map(h=>`<th>${h}</th>`).join('')}</tr></thead>`;
 function vAt(){const ds=Object.keys(S.att).sort().reverse();
  $('#main').innerHTML=`<div class="card noprint"><div class="row"><label>ថ្ងៃប្រឡង: <input type="date" id="ad" value="${adate}"></label><label>វិញ្ញាសា/កំណត់សម្គាល់: <input id="an" size="22" value="${esc(att().name)}"></label>${ds.length?`<label>ថ្ងៃដែលបានកត់: <select id="adl"><option value="">— ជ្រើសរើស —</option>${ds.map(d=>`<option value="${d}">${dKh(d)}</option>`).join('')}</select></label>`:''}</div>
-<div class="row"><button class="g" id="aClr">↺ សម្អាតថ្ងៃនេះ</button><button class="b" id="aPdf">⬇ PDF / PNG (HD ច្បាស់)</button><button class="g" id="aXl">⬇ Excel (ExcelJS)</button>${fontSel()}</div><div id="exp"></div></div>
+<div class="row"><button class="g" id="aClr">↺ សម្អាតថ្ងៃនេះ</button><button class="b" id="aPdf">⬇ ទាញយក PDF / PNG</button><button class="g" id="aXl">⬇ Excel (ExcelJS)</button>${fontSel()}</div><div id="exp"></div></div>
 <div class="card sheet">${attHead()}<div class="tw"><table style="min-width:640px">${acg()}${athead()}<tbody>${S.students.map((s,i)=>attRow(s,i,true)).join('')}</tbody></table></div>${sigHTML()}</div>`}
-function expAtt(){runExport(false,f=>{const pg=document.createElement('div');pg.className='pg';pg.innerHTML=(f?attHead():'')+`<table class="xt">${acg()}${athead()}<tbody></tbody></table>`;return{pg,body:pg.querySelector('tbody')}},S.students.map((s,i)=>attRow(s,i,false)),sigHTML(1),'បញ្ជីអវត្តមាន-'+adate)}
+function expAtt(){runCanvasExport(()=>renderAttCanvases(),false,'បញ្ជីអវត្តមាន-'+adate)}
 async function attXl(){const I=S.info,m=att().m;if(!window.ExcelJS){const e=n=>Array(n).fill('');xl([['ព្រះរាជាណាចក្រកម្ពុជា'],['ជាតិ សាសនា ព្រះមហាក្សត្រ'],['ក្រសួងអប់រំយុវជននិងកីឡា ស្រុក'+I.district],['បឋមសិក្សា៖ '+I.school],['បញ្ជីអវត្តមានសិស្សពេលប្រឡង ថ្នាក់ទី'+S.cls],[dKh(adate)+(att().name?' • '+att().name:'')],[cntTxt()],ACOL,...S.students.map((s,i)=>{const v=m[s.id]||{};return[i+1,s.name,s.sex=='ស្រី'?'ស':'ប',(v.s=='a'||v.s=='l')?'អវត្តមាន':(v.sig?'✓ បានចុះហត្ថលេខា':''),v.n||'']}),[],[...e(4),I.place+' ថ្ងៃ ........... ទី ...... ខែ ............. ឆ្នាំ ............'],['បានឃើញ និងឯកភាព',...e(3),'គ្រូបន្ទុកថ្នាក់'],['នាយកសាលា'],[I.director,...e(3),I.teacher]],'អវត្តមាន','បញ្ជីអវត្តមាន-'+adate+'.xlsx');return}
  const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('អវត្តមាន',{pageSetup:{paperSize:9,orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:0,horizontalCentered:true,margins:{left:0.35,right:0.35,top:0.5,bottom:0.5,header:0.3,footer:0.3}}}),fnt=pfName();
  ws.columns=[7,30,8,28,22].map(w=>({width:w}));
@@ -391,7 +1064,7 @@ function vLt(){if(!S.exams.length){$('#main').innerHTML='<div class="card"><p>�
 <div class="row" style="margin-bottom:4px"><b>សំណូមពរពីគ្រូ</b><span class="mu">(១ បន្ទាត់ = ១ ចំណុច)</span></div><textarea id="lr" style="min-height:120px">${esc(S.lt.req)}</textarea>
 <div class="row" style="margin-top:10px"><input id="lq" placeholder="ស្វែងរក ល.រ ឬឈ្មោះសិស្ស" style="min-width:240px" value="${esc(lQ)}"></div>
 <div class="row"><label>តម្រងនិទេស: <select id="lfg">${[['all','ទាំងអស់'],['A','A'],['B','B'],['C','C'],['D','D'],['E','E'],['F','F'],['AC','A–C'],['DF','D–F']].map(([v,t])=>`<option value="${v}"${v==lG?' selected':''}>${t}</option>`).join('')}</select></label><label>ស្ថានភាព: <select id="lfs">${[['all','ទាំងអស់'],['done','បានប្រឡង'],['todo','មិនទាន់ប្រឡង']].map(([v,t])=>`<option value="${v}"${v==lS?' selected':''}>${t}</option>`).join('')}</select></label><span class="mu" id="lcnt"></span></div>
-<div class="row"><button class="g" id="lNR">🚫 ជ្រើសសិស្សមិនចេះអាន</button><button class="g" id="lAll">☑ ជ្រើសទាំងអស់ដែលបង្ហាញ</button><button class="g" id="lNo">លុបការជ្រើស</button><button class="b" id="lGo">✉ ទាញយកលិខិតជូនមាតាបិតា (PDF/PNG)</button><button class="b" id="lGo2">📄 ទាញយកសន្លឹកលទ្ធផលអាន (PDF/PNG)</button></div><p class="mu" style="margin:0 0 8px">លិខិតជូនមាតាបិតា និងសន្លឹកលទ្ធផលអាន (ពាក្យខុស រំលង ថែម ថយក្រោយ) ទាញយកដាច់ដោយឡែកពីគ្នា។ មិនកំណត់ចំនួនសិស្ស (បើច្រើននាក់អាចចំណាយពេលយូរបន្តិច)។</p><div id="exp"></div><div class="mlist" id="llist"></div></div>`;lList()}
+<div class="row"><button class="g" id="lNR">🚫 ជ្រើសសិស្សមិនចេះអាន</button><button class="g" id="lAll">☑ ជ្រើសទាំងអស់ដែលបង្ហាញ</button><button class="g" id="lNo">លុបការជ្រើស</button><button class="b" id="lGo">✉ លិខិតជូនមាតាបិតា (PDF / PNG)</button><button class="b" id="lGo2">📄 សន្លឹកលទ្ធផលអាន (PDF / PNG)</button></div><p class="mu" style="margin:0 0 8px">លិខិតជូនមាតាបិតា និងសន្លឹកលទ្ធផលអាន (ពាក្យខុស រំលង ថែម ថយក្រោយ) ទាញយកដាច់ដោយឡែកពីគ្នា។ មិនកំណត់ចំនួនសិស្ស (បើច្រើននាក់អាចចំណាយពេលយូរបន្តិច)។</p><div id="exp"></div><div class="mlist" id="llist"></div></div>`;lList()}
 function lVis(){const p=P();if(!p)return[];return S.students.filter((s,i)=>{if(!qm(i,s,lQ))return false;const c=calc(p,s),g=c&&c.any?c.g:'',d=isDone(p,s);if(lS=='done'&&!d)return false;if(lS=='todo'&&d)return false;if(lG!='all'){if(!g)return false;if(lG=='AC'?!'ABC'.includes(g):lG=='DF'?!'DEF'.includes(g):g!=lG)return false}return true})}
 function lCnt(){const e=$('#lcnt');if(e)e.textContent=`បង្ហាញ ${kd(lShown)} នាក់ • បានជ្រើស ${kd(ltSel.size)} នាក់`}
 function lList(){const p=P();if(!p)return;const V=lVis();lShown=V.length;
@@ -410,21 +1083,33 @@ function markedParas(p,r){const [a,b]=range(p);let i=0;return paras(p).slice(a-1
 function rHead(s,p){const c=calc(p,s)||{c:{'ខុស':0,'រំលង':0,'ថែម':0,'ថយក្រោយ':0},tot:0,read:0,g:''};
  return`<div class="xh moul" style="font-size:15px">សន្លឹកលទ្ធផលនៃការអាន</div><div class="xh" style="font-size:14px;margin:4px 0">${esc(s.name)} • ថ្នាក់ទី${esc(S.cls)} • ${esc(p.xname)} — ${esc(p.base)}</div><table class="xt xl" style="margin:6px 0"><tbody><tr>${['ខុស','រំលង','ថែម','ថយក្រោយ'].map(k=>`<td style="text-align:center"><b>${k}</b><br>${kd(c.c[k])}</td>`).join('')}<td style="text-align:center"><b>ខុសសរុប</b><br>${kd(c.tot)}</td><td style="text-align:center"><b>អានបាន</b><br>${kd(c.read)}</td><td style="text-align:center"><b>និទេស</b><br>${c.g}</td></tr></tbody></table><div style="font-size:12px;margin:4px 0 8px"><span class="xw xm1">ពាក្យ</span> អានខុស • <span class="xw xm2">ពាក្យ</span> រំលង • <span class="xw xm3">ពាក្យ</span> ថែម • <span class="xw xm4">ពាក្យ</span> ថយក្រោយ • <span class="xw xend">ពាក្យ</span> ចប់នាទី</div>`}
 function resItems(s,p){const r=S.res[s.id+'|'+p.id]||{m:{},end:null},nr=r.nr,items=markedParas(p,nr?{m:{},end:null}:r);return nr?['<p style="color:#b91c1c;font-weight:700;font-size:16px;margin:0 0 6px">🚫 សិស្សមិនបានអានអត្ថបទនេះ</p>',...items]:items}
-async function runLetters(kind){const list=S.students.filter(s=>ltSel.has(s.id)),h=$('#exp'),p=P(),nm=kind=='result'?'សន្លឹកលទ្ធផលអាន':'លិខិតជូនមាតាបិតា';
+async function runLetters(kind){
+ const list=S.students.filter(s=>ltSel.has(s.id)),h=$('#exp'),p=P(),nm=kind=='result'?'សន្លឹកលទ្ធផលអាន':'លិខិតជូនមាតាបិតា';
  if(!list.length){showMsg('សូមជ្រើសសិស្សជាមុនសិន');return}
- try{await ensurePdfLibs();
-  const st=$('#xs'),{jsPDF}=window.jspdf;let doc=null,pages=0;const pngs=[],thumbs=[];
-  const mkP=hd=>{const pg=document.createElement('div');pg.className='pg';pg.innerHTML=hd+'<div class="pb"></div>';return{pg,body:pg.lastChild}};
-  for(let n=0;n<list.length;n++){const s=list[n];h.innerHTML=`<p class="mu">⏳ កំពុងរៀបចំ ${kd(n+1)} / ${kd(list.length)} ...</p>`;await new Promise(r=>setTimeout(r,0));
-   st.innerHTML='';const pgs=[];if(kind=='result')pagesInto(st,pgs,f=>mkP(f?rHead(s,p):''),resItems(s,p),'');else pagesInto(st,pgs,f=>mkP(f?lHead():''),letItems(s,p),'');
-   const cs=await capture(st,pgs);
-   cs.forEach(c=>{if(!doc)doc=new jsPDF({orientation:'p',unit:'pt',format:'a4'});else doc.addPage();doc.addImage(c.toDataURL('image/png'),'PNG',0,0,595,842,undefined,'FAST');pages++});
-   const k=document.createElement('canvas');k.width=cs[0].width;k.height=cs.reduce((a,x)=>a+x.height,0);const g=k.getContext('2d');let y=0;cs.forEach(x=>{g.drawImage(x,0,y);y+=x.height});
-   pngs.push({name:String(S.students.indexOf(s)+1).padStart(2,'0')+'-'+s.name.replace(/[\\/:*?"<>|]/g,'_')+'.png',blob:await new Promise(r=>k.toBlob(r,'image/png'))});
-   if(thumbs.length<4)thumbs.push(cs[0].toDataURL('image/jpeg',.4))}
-  EX={doc,pngs,name:nm};
-  h.innerHTML=`<div class="card" style="margin-top:12px;border:2px solid var(--ac)"><div class="row"><b>📦 ${nm}</b><span class="mu">${kd(list.length)} នាក់ • ${kd(pages)} ទំព័រ • HD ច្បាស់</span></div><div class="row"><button class="b" id="exPdf">⬇ PDF តែមួយឯកសារ (HD ច្បាស់)</button><button class="b" id="exPng">⬇ PNG (ZIP ១រូប/សិស្ស) (HD ច្បាស់)</button></div><div class="row" style="align-items:flex-start">${thumbs.map(u=>`<img alt="" style="width:200px;border:1px solid var(--bd)" src="${u}">`).join('')}${list.length>thumbs.length?'<span class="mu">… និងសិស្សផ្សេងទៀត</span>':''}</div></div>`;h.scrollIntoView({behavior:'smooth',block:'nearest'})}
- catch(e){h.innerHTML='<p class="mu">❌ មិនអាចរៀបចំឯកសារបានទេ (ត្រូវការអ៊ីនធឺណិត) សូមព្យាយាមម្តងទៀត។</p>';console.error(e)}}
+ try{
+  const pngs=[],thumbs=[],rawCanvases=[];let pages=0;
+  for(let n=0;n<list.length;n++){
+   const s=list[n];h.innerHTML=`<p class="mu">⏳ កំពុងគូរ 300 DPI PNG ${kd(n+1)} / ${kd(list.length)} ...</p>`;
+   await new Promise(r=>setTimeout(r,10));
+   const cs=kind=='result'?await renderWorksheetCanvases(s,p):await renderLetterCanvases(s,p);
+   rawCanvases.push(...cs);
+   pages+=cs.length;
+   const safeName=String(S.students.indexOf(s)+1).padStart(2,'0')+'-'+s.name.replace(/[\\/:*?"<>|]/g,'_');
+   if(cs.length===1){
+    pngs.push({name:safeName+'.png',blob:await new Promise(r=>cs[0].toBlob(r,'image/png'))});
+   }else{
+    for(let pi=0;pi<cs.length;pi++){
+     pngs.push({name:`${safeName}-ទំព័រ-${pi+1}.png`,blob:await new Promise(r=>cs[pi].toBlob(r,'image/png'))});
+    }
+   }
+   if(thumbs.length<4)thumbs.push(cs[0].toDataURL('image/png',1.0));
+  }
+  EX={pngs,rawCanvases,land:false,name:nm};
+  const btnLbl=pngs.length===1?'⬇ ទាញយក PNG (HD ច្បាស់)':'⬇ ទាញយក PNG (ZIP HD ច្បាស់)';
+  h.innerHTML=`<div class="card" style="margin-top:12px;border:2px solid var(--ac)"><div class="row"><b>📦 លទ្ធផលនៃការទាញយក — ${nm}</b><span class="mu">${kd(list.length)} នាក់ • ${kd(pages)} ទំព័រ • 2480×3508px (300 DPI Lossless PNG)</span></div><div class="row"><button class="b" id="exPdf">⬇ PDF (១ ឃ្លីក • 200 DPI)</button><button class="g" id="exPng">${btnLbl}</button></div><div class="row" style="align-items:flex-start">${thumbs.map(u=>`<img alt="" style="max-width:100%;width:220px;border:1px solid var(--bd);border-radius:6px" src="${u}">`).join('')}${list.length>thumbs.length?'<span class="mu">… និងសិស្សផ្សេងទៀត</span>':''}</div></div>`;
+  h.scrollIntoView({behavior:'smooth',block:'nearest'});
+ }catch(e){h.innerHTML='<p class="mu">❌ មិនអាចរៀបចំរូបភាព PNG បានទេ។</p>';console.error(e)}
+}
 function vCf(){const I=S.info,L=level();
  $('#main').innerHTML=`<div class="card"><h3 class="moul" style="font-size:14px;margin:0 0 10px">ព័ត៌មានសាលា (បង្ហាញលើបញ្ជីពិន្ទុ)</h3><div class="fgrid">${[['district','ស្រុក/ខណ្ឌ'],['group','កម្រង'],['school','ឈ្មោះសាលា'],['teacher','គ្រូបន្ទុកថ្នាក់'],['director','ឈ្មោះនាយក/នាយិកា'],['place','ទីកន្លែងចុះកាលបរិច្ឆេទ'],['shareUrl','តំណភ្ជាប់វេបសាយ'],['contactUrl','លីញទំនាក់ទំនងគ្រូ (Telegram/Messenger/ទូរសព្ទ)']].map(([k,l])=>`<label>${l}<input data-info="${k}" placeholder="${k==='shareUrl'?'https://trachprimaryschool-ux.github.io/rd-fnak/':(k==='contactUrl'?'https://t.me/... ឬ tel:012...':'')}" value="${esc(I[k]||(k==='shareUrl'?'https://trachprimaryschool-ux.github.io/rd-fnak/':''))}"></label>`).join('')}<label>ថ្នាក់<input id="cl" value="${esc(S.cls)}"></label><label>កម្រិតថ្នាក់ប្រឡង<select id="lv">${[1,2,3,4,5,6].map(n=>`<option${n==L?' selected':''}>${n}</option>`).join('')}</select></label></div><div class="row" style="margin:0">${fontSel()}<span class="mu">(Khmer OS Muol Light ប្រើសម្រាប់តែចំណងជើងផ្លូវការ និងឈ្មោះនាយក)</span></div></div>
 ${sgCard()}
@@ -716,14 +1401,14 @@ function renderStudentCard(d,opts){
  <table class="xt" style="margin-bottom:12px"><tbody><tr><th>អានខុស</th><th>រំលង</th><th>ថែម</th><th>ថយក្រោយ</th><th>ខុសសរុប</th><th>អានបាន</th><th>ខ្មែរសរុប</th></tr><tr><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td>${esc(r[5])}</td><td>${esc(r[6])}</td><td><b>${esc(r[9])}</b></td><td><b>${esc(r[10])}</b></td><td><b>${esc(r[11])}</b></td></tr></tbody></table>
  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:12px;font-size:13px"><div style="padding:8px 12px;border:1px solid var(--bd);border-radius:10px">លើកដាក់សំឡេង៖ <b>${esc(r[7]||'ល្អ')}</b></div><div style="padding:8px 12px;border:1px solid var(--bd);border-radius:10px">នាទី៖ <b>${esc(r[8])}</b> • សល់៖ <b>${esc(r[13]===''?'០':r[13])} វិ.</b></div><div style="padding:8px 12px;border:1px solid var(--bd);border-radius:10px">គណិតវិទ្យា៖ <b>${esc(r[14]==='x'?'មិនបានប្រឡង':(r[14]===''?'—':r[14]))}</b></div></div>
  ${r[16]?`<div style="padding:10px 14px;border-radius:10px;background:var(--ac2);border:1px solid rgba(99,102,241,.25);margin-bottom:12px;font-size:13.5px"><b>មតិយោបល់គ្រូ៖</b> ${esc(r[16])}</div>`:''}
- <div class="row noprint" style="margin:14px 0 6px;gap:8px"><button class="${openWs?'g':'b'}" id="shBtnEv">${pr.lbl==='លិខិតសរសើរ'?'🏆':(pr.lbl==='លិខិតជំរុញការអាន'?'💪':'❤️')} ${pr.lbl}</button><button class="${openWs?'b':'g'}" id="shBtnWs">📄 សន្លឹកលទ្ធផលអាន</button>${ctHref?`<a class="g" href="${esc(ctHref)}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:11px;font-weight:600;border:1px solid var(--bd);background:var(--sf);color:var(--tx)">💬 ទំនាក់ទំនងជាមួយគ្រូ</a>`:''}<button class="g" id="shPng">⬇ រក្សាទុក PNG</button></div>
+ <div class="row noprint" style="margin:14px 0 6px;gap:8px"><button class="${openWs?'g':'b'}" id="shBtnEv">${pr.lbl==='លិខិតសរសើរ'?'🏆':(pr.lbl==='លិខិតជំរុញការអាន'?'💪':'❤️')} ${pr.lbl}</button><button class="${openWs?'b':'g'}" id="shBtnWs">📄 សន្លឹកលទ្ធផលអាន</button>${ctHref?`<a class="g" href="${esc(ctHref)}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:11px;font-weight:600;border:1px solid var(--bd);background:var(--sf);color:var(--tx)">💬 ទំនាក់ទំនងជាមួយគ្រូ</a>`:''}<button class="g" id="shPng">⬇ ទាញយក PNG (HD ច្បាស់)</button></div>
  <div id="shPanelEv" style="display:${openWs?'none':'block'};margin-top:12px;padding:20px;border-radius:14px;background:${pr.bg};border:2px solid ${pr.bd};color:#111"><div style="text-align:center;margin-bottom:10px"><div class="moul" style="font-size:16px;color:#0f172a">${pr.lbl}</div><div style="font-size:12.5px;color:#475569;margin-top:2px">បឋមសិក្សា៖ ${esc(d.sc)} • ថ្នាក់ទី${esc(d.cl)}</div></div><div class="moul" style="font-size:14px;margin-bottom:8px;text-align:center">${pr.t}</div><p style="margin:0 0 8px;font-size:14px;line-height:1.75;text-align:center">សូមប្រគល់ជូនសិស្សឈ្មោះ <b>${esc(d.nm)}</b> (${esc(d.sx)})</p><p style="margin:0 0 10px;font-size:14px;line-height:1.85;text-align:justify">${prHtml}</p>${reqs.length?`<div style="font-size:13px;line-height:1.65;border-top:1px dashed ${pr.bd};padding-top:8px"><b>សំណូមពរពីគ្រូ៖</b><ul style="margin:4px 0 0 18px;padding:0">${reqs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12.5px;color:#334155"><span>ថ្ងៃខែ៖ ${esc(d.dt)}</span><span>គ្រូបន្ទុកថ្នាក់៖ <b>${esc(d.tc)}</b></span></div></div>
  <div id="shPanelWs" style="display:${openWs?'block':'none'};margin-top:12px;padding:16px;border-radius:14px;background:#fff;color:#111;border:1px solid #cbd5e1"><div class="moul" style="font-size:14.5px;text-align:center;margin-bottom:8px">សន្លឹកលទ្ធផលនៃការអាន</div>${wsBody}</div>
  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;margin-top:14px;padding-top:10px;border-top:1px solid var(--bd)"><span class="mu">គ្រូបន្ទុកថ្នាក់៖ <b>${esc(d.tc)}</b></span><span class="mu">សាលាបឋមសិក្សា៖ ${esc(d.sc)}</span></div></div>`;
  if(opts.onBack){$('#shBack').onclick=opts.onBack;$('#shCopyStu').onclick=async()=>{const base=location.origin+location.pathname;const url=base+'#r='+await encShare(d);await copyLink(_buildShareMsg(url,false,d.nm))}}
  $('#shBtnWs').onclick=()=>{const w=$('#shPanelWs'),v=$('#shPanelEv');v.style.display='none';w.style.display='block';$('#shBtnWs').className='b';$('#shBtnEv').className='g'};
  $('#shBtnEv').onclick=()=>{const w=$('#shPanelWs'),v=$('#shPanelEv');w.style.display='none';v.style.display='block';$('#shBtnEv').className='b';$('#shBtnWs').className='g'};
- $('#shPng').onclick=async()=>{try{if(!window.html2canvas)await _loadJs(['https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js']);const el=$('#shCard'),nps=el.querySelectorAll('.noprint');nps.forEach(x=>x.style.display='none');const cv=await html2canvas(el,{scale:2.5,backgroundColor:'#ffffff'});nps.forEach(x=>x.style.display='');cv.toBlob(b=>dl('លទ្ធផល-'+d.nm+'.png',b),'image/png')}catch(e){showMsg('មិនអាចទាញយករូបភាពបានទេ')}}
+ $('#shPng').onclick=async()=>{try{showMsg('⏳ កំពុងគូរ PNG Ultra-HD 300 DPI...');const cv=await renderShareStudentCanvas(d);cv.toBlob(b=>dl('លទ្ធផល-'+d.nm+'.png',b),'image/png')}catch(e){console.error(e);showMsg('មិនអាចទាញយករូបភាពបានទេ')}}
  window.scrollTo(0,0);
 }
 let _liveOff=null;
@@ -777,29 +1462,360 @@ applyPrintFont();sgVars();sbOpen(innerWidth>=900);renderShareView().then(ok=>{if
 </script><script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getDatabase,ref,set,onValue} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import {getDatabase,ref,set,get,onValue} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 const cfg={apiKey:"AIzaSyCkT1gWT6XRR_6dGMypglZHargYVkWOr8I",authDomain:"save-the-code-for-the-program.firebaseapp.com",databaseURL:"https://save-the-code-for-the-program-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"save-the-code-for-the-program",storageBucket:"save-the-code-for-the-program.firebasestorage.app",messagingSenderId:"414183015643",appId:"1:414183015643:web:854549dbfc452b9a8278fe"};
 const app=initializeApp(cfg),auth=getAuth(app),db=getDatabase(app),$=s=>document.querySelector(s),st=t=>{$('#cld').textContent=t};
-let uid=null,off=null,tm=null,lastSent=0,pending=false,pushing=false,needAgain=false;
-async function push(){if(!uid)return;if(pushing){needAgain=true;return}clearTimeout(tm);tm=null;pushing=true;st('☁ កំពុងរក្សាទុក...');try{const ts=getTs();lastSent=ts;window._cloudMaxTs=Math.max(window._cloudMaxTs||0,ts);await set(ref(db,'readingApp/'+uid),{ts,data:getJSON()});if(window._buildLiveShares){for(const [k,pl] of window._buildLiveShares()){try{await set(ref(db,'shares/'+k),{owner:uid,ts,data:JSON.stringify(pl)})}catch(se){console.warn('liveShare sync err',se)}}}pending=false;st('☁ ✓ បានរក្សាទុក')}catch(e){st('☁ ❌ កំហុស');console.error(e)}finally{pushing=false;if(needAgain){needAgain=false;push()}}}
-window.cloud={hasUid(){return!!uid},getUid(){return uid},async publishShare(k,pl){if(!uid)throw new Error('no-auth');await set(ref(db,'shares/'+k),{owner:uid,ts:Date.now(),data:JSON.stringify(pl)})},listenShare(k,cb,eb){return onValue(ref(db,'shares/'+k),snap=>{const v=snap.val();if(!v){cb(null);return}try{cb(JSON.parse(v.data))}catch(e){if(eb)eb(e)}},err=>{if(eb)eb(err)})},push(){pending=true;if(!uid)return;clearTimeout(tm);tm=setTimeout(push,350)},flush(){if(uid&&(pending||tm)){clearTimeout(tm);tm=null;push()}}};
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')window.cloud.flush()});
-window.addEventListener('pagehide',()=>window.cloud.flush());
-window.addEventListener('beforeunload',()=>window.cloud.flush());
-onAuthStateChanged(auth,u=>{if(off){off();off=null}uid=u?u.uid:null;if(!u){st('☁ ចូលគណនីក្លោដ');return}
- st('☁ កំពុងតភ្ជាប់...');let first=true;
- off=onValue(ref(db,'readingApp/'+uid),snap=>{const v=snap.val(),f=first;first=false;
+const LINKED_KEY='reading-app-linked-accounts',REMEMBER_KEY='reading-app-remember-device',ACTIVE_CLASS_EMAIL_KEY='reading-app-active-class-email';
+const emailToKey=e=>String(e||'').trim().toLowerCase().replace(/[^a-z0-9]/g,'_').replace(/_+/g,'_').replace(/^_|_$/g,'')||'guest';
+const escH=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function hashPin(pin){
+ const raw=String(pin||'').trim();if(!raw)return'';
+ if(crypto&&crypto.subtle){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('rd-fnak::'+raw));return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('')}
+ let h=0;for(let i=0;i<raw.length;i++)h=((h<<5)-h)+raw.charCodeAt(i)|0;return 'h_'+Math.abs(h);
+}
+function isRememberOn(){try{const v=localStorage.getItem(REMEMBER_KEY);return v===null?true:v==='1'}catch(e){return true}}
+function setRememberOn(val){try{localStorage.setItem(REMEMBER_KEY,val?'1':'0')}catch(e){}}
+function loadLinked(){try{const a=JSON.parse(localStorage.getItem(LINKED_KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function saveLinkedLocal(list){try{localStorage.setItem(LINKED_KEY,JSON.stringify(list))}catch(e){}}
+function clearAllVerified(){const list=loadLinked().map(x=>Object.assign({},x,{isVerified:false}));saveLinkedLocal(list);try{localStorage.removeItem(ACTIVE_CLASS_EMAIL_KEY)}catch(e){}}
+async function syncLinkedToCloud(list){if(!uid||!activeEmailKey)return;try{await set(ref(db,'users/'+activeEmailKey+'/meta/linked'),list.map(x=>({email:x.email,key:x.key,cls:x.cls||'',pinHash:x.pinHash||''})))}catch(e){console.warn('syncLinked err',e)}}
+function upsertLinked(email,cls,pinHash,isVerified){
+ const norm=String(email||'').trim().toLowerCase();if(!norm)return loadLinked();
+ const list=loadLinked(),ek=emailToKey(norm),idx=list.findIndex(x=>x.email===norm);
+ if(idx>=0){
+  if(cls!==undefined)list[idx].cls=cls;
+  if(pinHash!==undefined)list[idx].pinHash=pinHash;
+  if(isVerified!==undefined)list[idx].isVerified=!!isVerified;
+  list[idx].key=ek;
+ }else{
+  list.push({email:norm,key:ek,cls:cls||'',pinHash:pinHash||'',isVerified:!!isVerified});
+ }
+ saveLinkedLocal(list);return list;
+}
+function getAcc(email){const norm=String(email||'').trim().toLowerCase();return loadLinked().find(x=>x.email===norm)||null}
+function getPinHashFor(email){const a=getAcc(email);return a?a.pinHash||'':''}
+
+let uid=null,authEmail='',activeEmail='',activeEmailKey='',off=null,tm=null,lastSent=0,pending=false,pushing=false,needAgain=false,switching=false;
+
+function showCmMsg(m,ok){const el=$('#lgm');if(!el)return;el.textContent=m||'';el.className='cm-msg '+(ok?'ok':'err')}
+function renderCloudUi(){
+ const logged=!!uid;
+ $('#lgin').style.display=logged?'none':'block';
+ $('#lgout').style.display=logged?'flex':'none';
+ $('#lgo').style.display=logged?'inline-flex':'none';
+ if(!logged)return;
+ const remEl=$('#lgRememberDev');if(remEl)remEl.checked=isRememberOn();
+ $('#lgwho').textContent=activeEmail||'';
+ const clsTxt=(S&&S.cls)?('ថ្នាក់៖ '+S.cls):'មិនទាន់កំណត់ឈ្មោះថ្នាក់';
+ $('#lgcls').textContent=clsTxt+' • Key: users/'+activeEmailKey;
+ // Keep active account synced in linked list (active session is verified)
+ const list=upsertLinked(activeEmail,S&&S.cls?S.cls:'',undefined,true);
+ const curPin=getPinHashFor(activeEmail);
+ $('#lgPinState').textContent=curPin?'🟢 បានកំណត់លេខកូដហើយ':'⚪ មិនទាន់កំណត់';
+ $('#lgPinOld').style.display=curPin?'block':'none';
+ $('#lgPinClr').style.display=curPin?'inline-flex':'none';
+ // Render linked accounts list
+ const box=$('#lgAccList');
+ if(!list.length){box.innerHTML='<p class="cm-hint">មិនទាន់មានគណនីផ្សេងទៀតទេ</p>';return}
+ const remOn=isRememberOn();
+ box.innerHTML=list.map(acc=>{
+  const isCur=acc.email===activeEmail.toLowerCase();
+  const vBadge=acc.isVerified&&remOn?' <span style="color:#059669;font-size:11px;font-weight:700">✓ បានផ្ទៀងផ្ទាត់</span>':(acc.pinHash?' 🔒':'');
+  return `<div class="cm-acc${isCur?' cur':''}">
+   <div class="cm-acc-info">
+    <div class="cm-acc-email">${escH(acc.email)}${vBadge}</div>
+    <div class="cm-acc-cls">${acc.cls?'ថ្នាក់៖ '+escH(acc.cls):'មិនទាន់ដាក់ឈ្មោះថ្នាក់'}${isCur?' • <b style="color:#059669">កំពុងប្រើ</b>':''}</div>
+   </div>
+   <div class="cm-acc-act">
+    ${isCur?'':`<button type="button" class="g cm-btn-sm" data-sw="${escH(acc.email)}">${acc.isVerified&&remOn?'⚡ ប្ដូរភ្លាម':'ប្ដូរទៅគណនីនេះ'}</button><button type="button" class="cm-x cm-del" data-rm="${escH(acc.email)}" title="លុបចេញពីបញ្ជី">✕</button>`}
+   </div>
+  </div>`;
+ }).join('');
+ box.querySelectorAll('[data-sw]').forEach(btn=>btn.onclick=()=>openSwitchVerify(btn.dataset.sw));
+ box.querySelectorAll('[data-rm]').forEach(btn=>btn.onclick=async()=>{
+  const em=btn.dataset.rm;
+  const next=loadLinked().filter(x=>x.email!==em);
+  saveLinkedLocal(next);await syncLinkedToCloud(next);renderCloudUi();
+  showCmMsg('បានលុប '+em+' និងដកសិទ្ធិចងចាំឧបករណ៍សម្រាប់ '+em+' រួចរាល់',true);
+ });
+}
+
+function askSwitchModal(targetEmail,hasPin,needFbPass){
+ return new Promise(resolve=>{
+  const d=$('#pinDlg');
+  $('#pinMsg').textContent='';
+  $('#pinInp').value='';
+  $('#pinFbInp').value='';
+  $('#pinDesc').textContent=`កំពុងផ្ទៀងផ្ទាត់ដើម្បីប្ដូរទៅ៖ ${targetEmail}`;
+  $('#pinLbl').style.display=hasPin?'flex':'none';
+  $('#pinFbLbl').style.display=needFbPass?'flex':'none';
+  const done=v=>{d.close();resolve(v)};
+  $('#pinX').onclick=()=>done(null);
+  $('#pinNo').onclick=()=>done(null);
+  d.oncancel=()=>done(null);
+  $('#pinOk').onclick=()=>done({pin:$('#pinInp').value.trim(),fbPass:$('#pinFbInp').value});
+  d.showModal();
+  if(hasPin)setTimeout(()=>$('#pinInp').focus(),80);
+  else if(needFbPass)setTimeout(()=>$('#pinFbInp').focus(),80);
+ });
+}
+
+function attachDataListener(emailKey,isPrimaryAuth){
+ if(off){off();off=null}
+ let first=true;
+ off=onValue(ref(db,'users/'+emailKey+'/data'),async snap=>{
+  let v=snap.val();const f=first;first=false;
+  // One-time seamless migration from legacy readingApp/{uid} if new isolated path is empty for primary account
+  if(!v&&f&&isPrimaryAuth){
+   try{
+    const legacy=await get(ref(db,'readingApp/'+uid));
+    if(legacy.exists()&&legacy.val()){
+     v=legacy.val();
+     await set(ref(db,'users/'+emailKey+'/data'),{owner:uid,email:activeEmail,ts:v.ts||Date.now(),data:v.data});
+    }
+   }catch(me){console.warn('legacy migration check failed',me)}
+  }
   if(!v){push();return}
   window._cloudMaxTs=Math.max(window._cloudMaxTs||0,v.ts||0);
   if(pending||pushing||tm){if(v.ts===lastSent)st('☁ ✓ បានរក្សាទុក');return}
   if(v.ts===lastSent){st('☁ ✓ បានរក្សាទុក');return}
-  if(v.ts>getTs()){applyRemote(JSON.parse(v.data));lastSent=v.ts;st('☁ ✓ ធ្វើបច្ចុប្បន្នភាពពីក្លោដ')}
-  else if(v.ts<getTs()&&getTs()!==lastSent){if(f){askConfirm('ទិន្នន័យក្នុងកុំព្យូទ័រនេះថ្មីជាងក្លោដ។\nយល់ព្រម = ជំនួសទិន្នន័យក្លោដ\nបោះបង់ = យកទិន្នន័យក្លោដមកជំនួស').then(ok=>{if(!ok){applyRemote(JSON.parse(v.data));lastSent=v.ts;st('☁ ✓ យកទិន្នន័យពីក្លោដ')}else push()})}else push()}
-  else st('☁ ✓ ភ្ជាប់ហើយ')},e=>st('☁ ❌ '+e.code))});
-const dlg=$('#lg'),ER={'auth/invalid-credential':'អ៊ីមែល ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវ','auth/invalid-email':'អ៊ីមែលមិនត្រឹមត្រូវ','auth/email-already-in-use':'អ៊ីមែលនេះមានរួចហើយ សូមចុច «ចូល»','auth/weak-password':'ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច ៦ តួ','auth/operation-not-allowed':'សូមបើក Email/Password ក្នុង Firebase Console (Authentication)','auth/network-request-failed':'គ្មានអ៊ីនធឺណិត'};
-$('#cld').onclick=()=>{$('#lgm').textContent='';$('#lgin').style.display=uid?'none':'block';$('#lgout').style.display=uid?'block':'none';$('#lgwho').textContent=auth.currentUser?auth.currentUser.email:'';dlg.showModal()};
+  if(v.ts>getTs()){applyRemote(JSON.parse(v.data));lastSent=v.ts;st('☁ ✓ ធ្វើបច្ចុប្បន្នភាពពីក្លោដ');renderCloudUi()}
+  else if(v.ts<getTs()&&getTs()!==lastSent){
+   if(f){askConfirm('ទិន្នន័យក្នុងឧបករណ៍នេះថ្មីជាងក្លោដ។\nយល់ព្រម = ជំនួសទិន្នន័យក្លោដ\nបោះបង់ = យកទិន្នន័យក្លោដមកជំនួស').then(ok=>{if(!ok){applyRemote(JSON.parse(v.data));lastSent=v.ts;st('☁ ✓ យកទិន្នន័យពីក្លោដ');renderCloudUi()}else push()})}
+   else push()
+  }
+  else st('☁ ✓ ភ្ជាប់ហើយ');
+ },e=>st('☁ ❌ '+e.code));
+}
+
+async function performIsolatedSwitch(targetEmail){
+ const norm=String(targetEmail||'').trim().toLowerCase();
+ const targetKey=emailToKey(norm);
+ // 1. Flush outgoing class pending writes
+ try{if(uid&&(pending||tm)){clearTimeout(tm);tm=null;await push()}}catch(e){}
+ // 2. Detach old listener & reset timers
+ if(off){off();off=null}
+ clearTimeout(tm);tm=null;pending=false;needAgain=false;lastSent=0;window._cloudMaxTs=0;
+ // 3. Update active class email & isolated storage key
+ activeEmail=norm;activeEmailKey=targetKey;
+ try{localStorage.setItem(ACTIVE_CLASS_EMAIL_KEY,norm)}catch(e){}
+ window.setAppEmailKey(targetKey);
+ // 4. STRICT DATA ISOLATION: wipe old screen state BEFORE loading new class data
+ if(window.resetLocalState)window.resetLocalState({keepStorage:true,skipRender:true});
+ const localNew=window.loadLocalForKey?window.loadLocalForKey(targetKey):null;
+ if(localNew){window.applyRemote(localNew)}else if(window.resetLocalState){window.resetLocalState({keepStorage:true})}
+ st('☁ កំពុងតភ្ជាប់...');
+ // 5. Load meta & attach live RTDB listener for the new class key
+ try{
+  const ps=await get(ref(db,'users/'+targetKey+'/meta/pinHash'));
+  if(ps.exists()&&ps.val())upsertLinked(norm,undefined,ps.val());
+ }catch(e){}
+ renderCloudUi();
+ attachDataListener(targetKey,norm===authEmail.toLowerCase());
+}
+
+async function openSwitchVerify(targetEmail,forceVerify){
+ const norm=String(targetEmail||'').trim().toLowerCase();
+ if(!norm||norm===activeEmail.toLowerCase())return;
+ const acc=getAcc(norm);
+ const remOn=isRememberOn();
+ // FAST PATH: Already verified on this device & "Remember this device" is checked -> switch instantly!
+ if(!forceVerify&&remOn&&acc&&acc.isVerified){
+  await performIsolatedSwitch(norm);
+  showCmMsg('⚡ បានប្ដូរទៅថ្នាក់ '+norm+' រួចរាល់ (ទិន្នន័យញែកដាច់ ១០០%)',true);
+  if(window.showMsg)showMsg('⚡ បានប្ដូរទៅ '+norm);
+  return;
+ }
+ // VERIFY PATH: First time on this device OR Remember Device unchecked -> ask PIN/Password once!
+ const targetKey=emailToKey(norm);
+ let pinHash=getPinHashFor(norm);
+ try{
+  const ps=await get(ref(db,'users/'+targetKey+'/meta/pinHash'));
+  if(ps.exists()&&ps.val())pinHash=ps.val();
+ }catch(e){}
+ const needFbPass=!acc||!acc.isVerified||!pinHash;
+ const res=await askSwitchModal(norm,!!pinHash,needFbPass);
+ if(!res)return;
+ if(pinHash){
+  const entered=await hashPin(res.pin);
+  if(entered!==pinHash){showCmMsg('❌ លេខកូដ PIN / Password មិនត្រឹមត្រូវ!',false);if(window.showMsg)showMsg('❌ លេខកូដ PIN មិនត្រឹមត្រូវ');return}
+ }
+ if(needFbPass&&!pinHash&&!res.fbPass){showCmMsg('❌ សូមបញ្ចូលពាក្យសម្ងាត់ Firebase របស់ '+norm,false);return}
+ // If user provided a Firebase password, try signing in / verifying; otherwise proceed with verified isolated class switch
+ if(res.fbPass&&norm!==authEmail.toLowerCase()){
+  try{if(uid&&(pending||tm)){clearTimeout(tm);tm=null;await push()}}catch(e){}
+  switching=true;
+  try{
+   await signInWithEmailAndPassword(auth,norm,res.fbPass);
+   upsertLinked(norm,undefined,pinHash||undefined,true);
+   renderCloudUi();
+   showCmMsg('✓ បានផ្ទៀងផ្ទាត់ និងចងចាំ '+norm+' លើឧបករណ៍នេះរួចរាល់',true);
+   if(window.showMsg)showMsg('✓ បានប្ដូរទៅ '+norm);
+   return;
+  }catch(e){
+   switching=false;
+   const msg=ER[e.code]||e.code;
+   showCmMsg('❌ '+msg,false);
+   if(window.showMsg)showMsg('❌ '+msg);
+   return;
+  }
+ }
+ // Mark verified on this device & switch cleanly with full state wipe
+ upsertLinked(norm,undefined,pinHash||undefined,true);
+ await performIsolatedSwitch(norm);
+ showCmMsg('✓ បានផ្ទៀងផ្ទាត់ និងចងចាំ '+norm+' លើឧបករណ៍នេះរួចរាល់',true);
+ if(window.showMsg)showMsg('✓ បានប្ដូរទៅ '+norm);
+}
+
+async function push(){
+ if(!uid||!activeEmailKey)return;
+ if(pushing){needAgain=true;return}
+ clearTimeout(tm);tm=null;pushing=true;st('☁ កំពុងរក្សាទុក...');
+ try{
+  const ts=getTs();lastSent=ts;window._cloudMaxTs=Math.max(window._cloudMaxTs||0,ts);
+  await set(ref(db,'users/'+activeEmailKey+'/data'),{owner:uid,email:activeEmail,ts,data:getJSON()});
+  if(window._buildLiveShares){for(const [k,pl] of window._buildLiveShares()){try{await set(ref(db,'shares/'+k),{owner:uid,ts,data:JSON.stringify(pl)})}catch(se){console.warn('liveShare sync err',se)}}}
+  pending=false;st('☁ ✓ បានរក្សាទុក');
+ }catch(e){st('☁ ❌ កំហុស');console.error(e)}
+ finally{pushing=false;if(needAgain){needAgain=false;push()}}
+}
+
+window.cloud={
+ hasUid(){return!!uid},
+ getUid(){return uid},
+ getEmailKey(){return activeEmailKey},
+ async publishShare(k,pl){if(!uid)throw new Error('no-auth');await set(ref(db,'shares/'+k),{owner:uid,ts:Date.now(),data:JSON.stringify(pl)})},
+ listenShare(k,cb,eb){return onValue(ref(db,'shares/'+k),snap=>{const v=snap.val();if(!v){cb(null);return}try{cb(JSON.parse(v.data))}catch(e){if(eb)eb(e)}},err=>{if(eb)eb(err)})},
+ push(){pending=true;if(!uid)return;clearTimeout(tm);tm=setTimeout(push,350)},
+ flush(){if(uid&&(pending||tm)){clearTimeout(tm);tm=null;push()}}
+};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')window.cloud.flush()});
+window.addEventListener('pagehide',()=>window.cloud.flush());
+window.addEventListener('beforeunload',()=>window.cloud.flush());
+
+onAuthStateChanged(auth,async u=>{
+ if(off){off();off=null}
+ clearTimeout(tm);tm=null;pending=false;needAgain=false;lastSent=0;window._cloudMaxTs=0;
+ uid=u?u.uid:null;
+ authEmail=u?(u.email||''):'';
+ if(!u){
+  activeEmail='';activeEmailKey='';switching=false;
+  st('☁ ចូលគណនីក្លោដ');
+  renderCloudUi();
+  return;
+ }
+ // Restore last active verified class email on this device (if Remember Device is ON)
+ let desiredEmail=authEmail.toLowerCase();
+ if(!switching&&isRememberOn()){
+  try{
+   const savedEm=(localStorage.getItem(ACTIVE_CLASS_EMAIL_KEY)||'').trim().toLowerCase();
+   const savedAcc=savedEm?getAcc(savedEm):null;
+   if(savedEm&&savedAcc&&savedAcc.isVerified)desiredEmail=savedEm;
+  }catch(e){}
+ }
+ activeEmail=desiredEmail;
+ activeEmailKey=emailToKey(activeEmail);
+ try{localStorage.setItem(ACTIVE_CLASS_EMAIL_KEY,activeEmail)}catch(e){}
+ // 100% STRICT ISOLATION: clear old screen state BEFORE loading the active account's isolated key
+ const prevKey=window.getAppKey?window.getAppKey():'';
+ window.setAppEmailKey(activeEmailKey);
+ const newKey=window.getAppKey?window.getAppKey():'';
+ if(switching||prevKey!==newKey){
+  if(window.resetLocalState)window.resetLocalState({keepStorage:true,skipRender:true});
+  const localNew=window.loadLocalForKey?window.loadLocalForKey(activeEmailKey):null;
+  if(localNew){window.applyRemote(localNew)}else if(window.resetLocalState){window.resetLocalState({keepStorage:true})}
+  switching=false;
+ }
+ st('☁ កំពុងតភ្ជាប់...');
+ upsertLinked(authEmail,authEmail.toLowerCase()===activeEmail?(S&&S.cls?S.cls:''):undefined,undefined,true);
+ // Load linked accounts & pinHash from cloud without losing local isVerified flags
+ try{
+  const ls=await get(ref(db,'users/'+emailToKey(authEmail)+'/meta/linked'));
+  if(ls.exists()&&Array.isArray(ls.val())){
+   const cur=loadLinked();
+   ls.val().forEach(a=>{
+    if(!a||!a.email)return;
+    const ex=cur.find(c=>c.email===a.email);
+    if(!ex)cur.push({email:a.email,key:a.key||emailToKey(a.email),cls:a.cls||'',pinHash:a.pinHash||'',isVerified:false});
+    else if(a.pinHash&&!ex.pinHash)ex.pinHash=a.pinHash;
+   });
+   saveLinkedLocal(cur);
+  }
+  const ps=await get(ref(db,'users/'+activeEmailKey+'/meta/pinHash'));
+  if(ps.exists()&&ps.val())upsertLinked(activeEmail,undefined,ps.val());
+ }catch(e){}
+ renderCloudUi();
+ attachDataListener(activeEmailKey,activeEmail===authEmail.toLowerCase());
+});
+
+const dlg=$('#lg'),ER={'auth/invalid-credential':'អ៊ីមែល ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវ','auth/invalid-email':'អ៊ីមែលមិនត្រឹមត្រូវ','auth/email-already-in-use':'អ៊ីមែលនេះមានរួចហើយ សូមចុច «ចូលគណនី»','auth/weak-password':'ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច ៦ តួ','auth/operation-not-allowed':'សូមបើក Email/Password ក្នុង Firebase Console (Authentication)','auth/network-request-failed':'គ្មានអ៊ីនធឺណិត'};
+$('#cld').onclick=()=>{showCmMsg('');renderCloudUi();dlg.showModal()};
 $('#lgx').onclick=()=>dlg.close();
-const go=async fn=>{try{await fn(auth,$('#lge').value.trim(),$('#lgp').value);dlg.close()}catch(e){$('#lgm').textContent=ER[e.code]||e.code}};
-$('#lgi').onclick=()=>go(signInWithEmailAndPassword);$('#lgs').onclick=()=>go(createUserWithEmailAndPassword);$('#lgo').onclick=async()=>{try{if(uid&&(pending||tm)){clearTimeout(tm);tm=null;await push()}}catch(e){}if(off){off();off=null}clearTimeout(tm);tm=null;pending=false;needAgain=false;lastSent=0;window._cloudMaxTs=0;await signOut(auth);if(window.resetLocalState)window.resetLocalState();$('#lge').value='';$('#lgp').value='';dlg.close();if(window.showMsg)showMsg('បានចាកចេញ និងសម្អាតទិន្នន័យលើឧបករណ៍នេះរួចរាល់')};
+$('#lgxTop').onclick=()=>dlg.close();
+$('#lgRememberDev').onchange=e=>{setRememberOn(e.target.checked);renderCloudUi();showCmMsg(e.target.checked?'✓ បានបើកការចងចាំឧបករណ៍ (ប្ដូរថ្នាក់មិនបាច់វាយលេខកូដ)':'🔒 បានបិទការចងចាំឧបករណ៍ (ត្រូវវាយលេខកូដរាល់ពេលប្ដូរថ្នាក់)',true)};
+
+// Add linked email/class (starts unverified -> will verify ONCE on first switch!)
+$('#lgAddBtn').onclick=async()=>{
+ const em=$('#lgAddEmail').value.trim().toLowerCase(),cl=$('#lgAddCls').value.trim();
+ if(!em||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){showCmMsg('❌ សូមបញ្ចូលអ៊ីមែលឱ្យបានត្រឹមត្រូវ',false);return}
+ const existing=getAcc(em);
+ const list=upsertLinked(em,cl,undefined,existing?existing.isVerified:false);
+ saveLinkedLocal(list);await syncLinkedToCloud(list);
+ $('#lgAddEmail').value='';$('#lgAddCls').value='';
+ renderCloudUi();
+ showCmMsg('✓ បានភ្ជាប់អ៊ីមែល '+em+' (សូមចុច «ប្ដូរទៅគណនីនេះ» ដើម្បីផ្ទៀងផ្ទាត់លើកដំបូង)',true);
+};
+
+// Save / change PIN or Password for active account
+$('#lgPinSave').onclick=async()=>{
+ if(!uid||!activeEmail)return;
+ const curHash=getPinHashFor(activeEmail);
+ const oldVal=$('#lgPinOld').value.trim(),newVal=$('#lgPinNew').value.trim(),cfmVal=$('#lgPinCfm').value.trim();
+ if(curHash){
+  const oldH=await hashPin(oldVal);
+  if(oldH!==curHash){showCmMsg('❌ លេខកូដចាស់មិនត្រឹមត្រូវ!',false);return}
+ }
+ if(!newVal||newVal.length<4){showCmMsg('❌ លេខកូដថ្មីត្រូវមានយ៉ាងតិច ៤ ខ្ទង់/តួ',false);return}
+ if(newVal!==cfmVal){showCmMsg('❌ ការបញ្ជាក់លេខកូដថ្មីមិនត្រូវគ្នាទេ!',false);return}
+ const newH=await hashPin(newVal);
+ const list=upsertLinked(activeEmail,S&&S.cls?S.cls:'',newH,true);
+ saveLinkedLocal(list);await syncLinkedToCloud(list);
+ try{await set(ref(db,'users/'+activeEmailKey+'/meta/pinHash'),newH)}catch(e){console.warn('pinHash save err',e)}
+ $('#lgPinOld').value='';$('#lgPinNew').value='';$('#lgPinCfm').value='';
+ renderCloudUi();
+ showCmMsg('🔒 បានរក្សាទុកលេខកូដការពារថ្នាក់រួចរាល់!',true);
+};
+
+// Clear PIN
+$('#lgPinClr').onclick=async()=>{
+ if(!uid||!activeEmail)return;
+ const curHash=getPinHashFor(activeEmail);
+ if(curHash){
+  const oldVal=$('#lgPinOld').value.trim();
+  const oldH=await hashPin(oldVal);
+  if(oldH!==curHash){showCmMsg('❌ សូមបញ្ចូលលេខកូដចាស់ដើម្បីលុប!',false);return}
+ }
+ const list=upsertLinked(activeEmail,undefined,'',true);
+ saveLinkedLocal(list);await syncLinkedToCloud(list);
+ try{await set(ref(db,'users/'+activeEmailKey+'/meta/pinHash'),null)}catch(e){}
+ $('#lgPinOld').value='';$('#lgPinNew').value='';$('#lgPinCfm').value='';
+ renderCloudUi();
+ showCmMsg('✓ បានលុបលេខកូដការពារថ្នាក់',true);
+};
+
+const go=async fn=>{try{await fn(auth,$('#lge').value.trim(),$('#lgp').value);showCmMsg('');dlg.close()}catch(e){showCmMsg(ER[e.code]||e.code,false)}};
+$('#lgi').onclick=()=>go(signInWithEmailAndPassword);
+$('#lgs').onclick=()=>go(createUserWithEmailAndPassword);
+$('#lgo').onclick=async()=>{
+ try{if(uid&&(pending||tm)){clearTimeout(tm);tm=null;await push()}}catch(e){}
+ if(off){off();off=null}
+ clearTimeout(tm);tm=null;pending=false;needAgain=false;lastSent=0;window._cloudMaxTs=0;
+ clearAllVerified();
+ await signOut(auth);
+ if(window.resetLocalState)window.resetLocalState();
+ window.setAppEmailKey('');
+ $('#lge').value='';$('#lgp').value='';dlg.close();
+ if(window.showMsg)showMsg('បានចាកចេញ និងសម្អាតទិន្នន័យលើឧបករណ៍នេះរួចរាល់');
+};
 </script>
 </body></html>
